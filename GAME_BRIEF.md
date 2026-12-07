@@ -1,5 +1,11 @@
 # Lantern Drift — Game Brief (v0.1 graybox)
 
+## Question this prototype answers
+Can "your light is the only lens" make a small drift game feel mysterious?
+
+## Learning goal (Godot)
+Signals, tweens, `_draw()` graybox shapes, and code-generated audio in Godot 4.
+
 ## One-line pitch
 You are a small glowing orb drifting through a dark cavern. Your light is your life: it shrinks every second, light shards restore it, and shadows hunt you if you move carelessly fast.
 
@@ -55,6 +61,28 @@ The feel is mysterious. Level skills: 1 = drift and sneak, 2 = resist (currents)
 - **Shard pickup:** a spark burst, a light flash, and the light swelling out to its new size.
 - **Shadow hit:** a camera shake and a ~70 ms freeze-frame.
 - **Placeholder sound, generated in code (no audio files):** a hum that rises in pitch and volume with speed, a rising chime on pickup, and a falling thud on a hit.
+
+## Features (locked)
+- [x] Floaty-inertia orb with a speed limit and a "too fast" tell
+- [x] Light that drains, shards that restore it, exit portal to win
+- [x] Shadows that chase when you're fast, with line of sight and a leash
+- [x] Three levels that get harder (The Drift, The Narrows, The Deep)
+- [x] Game feel: speed warning, pickup burst, hit impact, placeholder sounds
+- [ ] Level twists: L2 currents (built, tuning open), L3 watchers
+- [ ] Finish: title screen, fades, victory summary, Play Again
+
+## Keep
+What Randall loves as built, never changed without asking. Add the values behind each line.
+- The clean dark look: no tinted zones, no visible streaks *(Randall, 2026-12-07)*
+- Difficulty middle ground *(Randall, 2026-12-07)* · drain 11/s base, 48 per shard
+
+## Avoid
+- Visuals that break the clean dark aesthetic (PR 6's current streaks were rejected)
+- Text tutorials: quirks are learned from one safe encounter
+
+## Parking lot
+New ideas during a locked phase go here with a date. Reviewed only at the next Brief phase.
+-
 
 ## Out of scope for now
 Art, real sound design and music, menus, save data, carrying light between levels.
