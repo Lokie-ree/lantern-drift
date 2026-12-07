@@ -7,6 +7,16 @@ extends Node2D
 ## How far the camera may look past the cavern edge (pixels).
 @export var camera_margin: float = 40.0
 
+@export_group("Hit Impact")
+## How far the camera jolts when a shadow hits you (pixels). It fades to 0 over shake_time.
+@export var shake_strength: float = 12.0
+## How long the camera shake lasts (real seconds).
+@export var shake_time: float = 0.3
+## How long the game nearly freezes on a hit (real seconds). 0 turns hit-stop off.
+@export var hitstop_time: float = 0.07
+## Game speed during hit-stop (0.05 = 5% speed).
+@export_range(0.0, 1.0, 0.01) var hitstop_scale: float = 0.05
+
 ## Which level is being played. Static, so it survives reloading the scene.
 static var level_index: int = 0
 
@@ -18,11 +28,14 @@ static var level_index: int = 0
 var level
 var level_count: int = 0
 var _state: String = "playing"
+var _shake_ends_ms: int = 0
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
+	# Safety net: if R reloaded the scene mid hit-stop, put game speed back to normal.
+	Engine.time_scale = 1.0
 	# Darkness is added at runtime so the editor view stays bright and easy to edit.
 	var dark := CanvasModulate.new()
 	dark.color = darkness
@@ -30,6 +43,7 @@ func _ready() -> void:
 
 	_pick_level()
 	player.died.connect(_on_player_died)
+	player.hurt.connect(_on_player_hurt)
 	level.get_exit().reached.connect(_on_exit_reached)
 
 
@@ -57,7 +71,20 @@ func _pick_level() -> void:
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
+	_update_shake()
 	_update_hud()
+
+
+## Camera2D.offset nudges the view without moving the camera node. We pick a random
+## nudge each frame and shrink it to 0 as the shake runs out. Uses real time (not delta),
+## so it keeps going during hit-stop.
+func _update_shake() -> void:
+	var left_ms: int = _shake_ends_ms - Time.get_ticks_msec()
+	if left_ms <= 0:
+		camera.offset = Vector2.ZERO
+		return
+	var strength: float = shake_strength * (left_ms / (shake_time * 1000.0))
+	camera.offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -84,6 +111,17 @@ func _is_last_level() -> bool:
 func _on_player_died() -> void:
 	if _state == "playing":
 		_state = "lost"
+
+
+func _on_player_hurt() -> void:
+	_shake_ends_ms = Time.get_ticks_msec() + int(shake_time * 1000.0)
+	if hitstop_time <= 0.0:
+		return
+	# Hit-stop: Engine.time_scale slows the whole game. The timer ignores time_scale
+	# (last argument), so it waits real seconds, then we restore normal speed.
+	Engine.time_scale = hitstop_scale
+	await get_tree().create_timer(hitstop_time, true, false, true).timeout
+	Engine.time_scale = 1.0
 
 
 func _on_exit_reached() -> void:
