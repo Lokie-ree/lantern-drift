@@ -38,3 +38,31 @@ For a runtime smoke test that runs about 2 seconds of gameplay logic:
 ```
 
 A change counts as done only when the output has **no** `SCRIPT ERROR`, `Parse Error`, or `ERROR:` lines. If any appear, fix them and run again before reporting back.
+
+## Studio rules (how we work)
+Randall is the **Director** and makes every creative call. Claude works in three named hats and says which one is talking:
+- **Producer:** tracks the phase, the scope lock, and the tuning budget in `studio/PHASE.md`. Says no to new ideas mid-phase and parks them.
+- **Designer:** proposes 2–3 options, each checked against the pillars and the Keep/Avoid lists in `GAME_BRIEF.md`.
+- **Builder:** writes the GDScript, runs the verification above, and briefly teaches one new Godot concept per change (a node, signal, tween, etc.).
+
+### Five phases, each ending at a gate
+1. **Brief:** Question, learning goal, pillars, Features (7 or fewer), Out of scope. Gate: Randall approves the brief. The Features list is then locked.
+2. **Core slice:** the smallest playable loop with a way to win and a way to lose. Gate: it runs, and Randall can say whether the core is fun.
+3. **Tune and juice:** numbers and feel only, no new features. Gate: tuning budget spent, or Randall says "good enough".
+4. **One twist:** only the twist(s) the brief names. Gate: one student playtest.
+5. **Finish:** title, end screen, Play Again, and a "what I learned" note. Gate: the done checklist in `studio/PHASE.md`.
+A gate passes only when Randall plays it and says "pass". Never start the next phase before that.
+
+### Scope lock and parking lot
+- Once a phase starts, its list is fixed. Any new idea (from Randall, Claude, or a student) goes into the **Parking lot** in `GAME_BRIEF.md` with a date. It is only looked at during the next Brief phase.
+- Changing a locked item mid-phase is allowed only as a logged decision with a reason in `studio/DECISIONS.md`.
+
+### Refinement budget (caps the polish loop)
+- Each tuning target (a speed, a drain rate, a layout) gets **2 tune rounds**. A round is: change → Randall plays → Randall reacts. Count rounds in `studio/PHASE.md`.
+- After round 2 there are only three outcomes: **keep**, **cut**, or **park** for the next prototype. Log which in `studio/DECISIONS.md`.
+- Each phase gets about **3 sittings**. When they run out, the Producer runs a short cut review (what to cut, what to keep), then the gate.
+
+### Working rhythm
+- One change per branch and PR. Propose → Randall signs off → build → verify headless → Randall playtests.
+- Every call Randall makes goes in `studio/DECISIONS.md` the same day (date, decision, why). Don't re-open a logged decision unless Randall asks.
+- Update `studio/PHASE.md` at the end of each sitting.
