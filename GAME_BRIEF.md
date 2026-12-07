@@ -40,8 +40,14 @@ You are a small glowing orb drifting through a dark cavern. Your light is your l
 - HUD: light value, a "too fast" warning, and win/lose messages. Press **R** to restart.
 - Every gameplay number is an `@export` variable you can tune in the Inspector.
 
+## Game feel (v0.2)
+- **Speed warning:** the orb warms from gold to red and a ring closes in on it between 70% and 100% of the speed limit. Over the limit, the ring pulses.
+- **Shard pickup:** a spark burst, a light flash, and the light swelling out to its new size.
+- **Shadow hit:** a camera shake and a ~70 ms freeze-frame.
+- **Placeholder sound, generated in code (no audio files):** a hum that rises in pitch and volume with speed, a rising chime on pickup, and a falling thud on a hit.
+
 ## Out of scope for now
-Art, sound, menus, save data, carrying light between levels.
+Art, real sound design and music, menus, save data, carrying light between levels.
 
 ## Tuning questions to answer by playtesting
 - Is the drain rate tense but fair? (2026-12-06 tuning history: the original, 9/s drain and 55 per shard, was too easy once the map was learned. A hard pass at 13/s, 40 per shard, and 6 shadows felt almost unfair. The current middle ground is 11/s drain, about 20 s from start light to empty with no shards, and 48 per shard.)
