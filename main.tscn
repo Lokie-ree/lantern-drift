@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/player.gd" id="5_player"]
 [ext_resource type="Script" path="res://scripts/shadow.gd" id="6_shadow"]
 [ext_resource type="Script" path="res://scripts/level.gd" id="7_level"]
+[ext_resource type="Script" path="res://scripts/current.gd" id="8_current"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -194,6 +195,23 @@ size = Vector2(40, 200)
 position = Vector2(1500, 1270)
 script = ExtResource("2_wall")
 size = Vector2(40, 220)
+
+[node name="Currents" type="Node2D" parent="Levels/Level2"]
+
+[node name="CurrentTop" type="Area2D" parent="Levels/Level2/Currents"]
+position = Vector2(1000, 225)
+script = ExtResource("8_current")
+size = Vector2(500, 410)
+
+[node name="CurrentMid" type="Area2D" parent="Levels/Level2/Currents"]
+position = Vector2(1275, 700)
+script = ExtResource("8_current")
+size = Vector2(550, 460)
+
+[node name="CurrentLow" type="Area2D" parent="Levels/Level2/Currents"]
+position = Vector2(1950, 1175)
+script = ExtResource("8_current")
+size = Vector2(700, 410)
 
 [node name="Shards" type="Node2D" parent="Levels/Level2"]
 

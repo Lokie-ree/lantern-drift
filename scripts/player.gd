@@ -198,6 +198,12 @@ func _play_pickup_feedback(gained: float) -> void:
 	_chime.play()
 
 
+## Called by currents every physics frame while the orb is inside them.
+func apply_push(delta_velocity: Vector2) -> void:
+	if alive:
+		velocity += delta_velocity
+
+
 func take_hit(from_position: Vector2) -> void:
 	if not alive or _hit_timer > 0.0:
 		return
