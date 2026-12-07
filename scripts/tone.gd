@@ -44,6 +44,33 @@ static func hum(freq: float, cycles: int) -> AudioStreamWAV:
 	return _make_stream(data, true)
 
 
+## A seamless looping "rush" of soft noise, like distant moving water or air.
+## smoothing (0..1): higher = darker, lower-pitched noise. The loop crossfades its ends so it doesn't click.
+static func rush(seconds: float, smoothing: float) -> AudioStreamWAV:
+	var count: int = int(seconds * MIX_RATE)
+	var raw := PackedFloat32Array()
+	raw.resize(count)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7  # same sound every run
+	var value: float = 0.0
+	var peak: float = 0.0001
+	for i in count:
+		# One-pole low-pass filter: each sample moves part of the way toward fresh random noise.
+		value = lerpf(rng.randf_range(-1.0, 1.0), value, smoothing)
+		raw[i] = value
+		peak = maxf(peak, absf(value))
+	var fade: int = int(0.1 * MIX_RATE)  # crossfade the last 0.1 s into the first
+	var data := PackedByteArray()
+	data.resize((count - fade) * 2)
+	for i in count - fade:
+		var sample: float = raw[i]
+		if i < fade:
+			var t: float = float(i) / fade
+			sample = lerpf(raw[count - fade + i], sample, t)
+		data.encode_s16(i * 2, int(sample / peak * 0.9 * 32767.0))
+	return _make_stream(data, true)
+
+
 static func _make_stream(data: PackedByteArray, looping: bool) -> AudioStreamWAV:
 	var stream := AudioStreamWAV.new()
 	stream.format = AudioStreamWAV.FORMAT_16_BITS

@@ -34,11 +34,21 @@ You are a small glowing orb drifting through a dark cavern. Your light is your l
 - Three hand-placed levels that get harder. Each one starts at full light:
   1. **The Drift**: three zig-zag dividers. 8 shards, 5 shadows, drain 11/s.
   2. **The Narrows**: three long switchback corridors with pillars for cover. 10 shards, 5 shadows, drain 10.5/s. (The first version had 8 shards, 6 shadows, and 11.5/s, and Randall couldn't beat it in 5 tries. Its route is about 2.6 times longer than level 1's.)
+     - **Skill: resist. Quirk: currents.** You can't see them in the dark. You hear a soft rush about 350 px away, and inside your light you see specks drifting with the flow. If you drift in a current, it carries you to about 250 px/s, just over the speed limit, so you have to brake. The first current is in the top corridor, which has no shadows. The middle current flows against the route. The bottom one pushes you toward the exit guard.
   3. **The Deep**: a bigger cavern with four columns and cover ledges. 12 shards, 7 shadows, drain 12/s, and a faster exit guard.
 - Reaching the exit clears the level. Press **Enter** for the next level, or **R** to replay. Clearing level 3 wins the game.
 - Darkness via CanvasModulate, with the orb's PointLight2D as your light radius.
 - HUD: light value, a "too fast" warning, and win/lose messages. Press **R** to restart.
 - Every gameplay number is an `@export` variable you can tune in the Inspector.
+
+## Design pillars (every level quirk must pass all five)
+1. **Reveal, don't show.** You first sense a quirk at the edge of perception (a sound, a glint, motion), and you only understand it up close, inside your light.
+2. **Your light is the only lens.** Quirks read through your light radius, glowing things, or sound. They never draw their own boxes or tinted zones.
+3. **Every quirk bends slow vs. fast.** It adds a new reason to speed up or slow down instead of a separate system.
+4. **Learn it from one safe encounter, with no text.**
+5. **One new idea per level.** Only the last level combines them.
+
+The feel is mysterious. Level skills: 1 = drift and sneak, 2 = resist (currents), 3 = timing (watchers, whose gaze burns your light).
 
 ## Game feel (v0.2)
 - **Speed warning:** the orb warms from gold to red and a ring closes in on it between 70% and 100% of the speed limit. Over the limit, the ring pulses.
