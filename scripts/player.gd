@@ -7,6 +7,8 @@ signal died
 signal hurt
 
 const LIGHT_TEXTURE_SIZE: int = 256
+## preload() loads a resource when this script loads. Here it's our sound-building helper.
+const Tone = preload("res://scripts/tone.gd")
 
 @export_group("Movement")
 ## How hard input pushes the orb (pixels per second squared).
@@ -43,6 +45,30 @@ const LIGHT_TEXTURE_SIZE: int = 256
 @export var flash_energy: float = 2.2
 ## Seconds for the flash to fade back to normal brightness.
 @export var flash_time: float = 0.3
+
+@export_group("Sound")
+## Hum pitch (Hz) at playback speed 1. Pick one where 22050 / Hz is a whole number (e.g. 105) for a click-free loop.
+@export var hum_hz: float = 105.0
+## Hum loudness when still (0 = silent, 1 = full).
+@export_range(0.0, 1.0, 0.01) var hum_quiet: float = 0.0
+## Hum loudness at top speed (0 = silent, 1 = full).
+@export_range(0.0, 1.0, 0.01) var hum_loud: float = 0.35
+## Hum pitch multiplier when still.
+@export var hum_pitch_low: float = 0.8
+## Hum pitch multiplier at top speed. It rises with speed, so you can hear the limit coming.
+@export var hum_pitch_high: float = 2.0
+## Pickup chime start and end pitch (Hz). It slides up for a bright "ding".
+@export var chime_hz: Vector2 = Vector2(880.0, 1320.0)
+## Pickup chime loudness (decibels; 0 = full, -6 = about half).
+@export var chime_volume_db: float = -8.0
+## Pickup chime length (seconds). It fades out over this time.
+@export var chime_length: float = 0.35
+## Hit thud start and end pitch (Hz). It slides down for a heavy "thump".
+@export var thud_hz: Vector2 = Vector2(160.0, 50.0)
+## Hit thud loudness (decibels).
+@export var thud_volume_db: float = -2.0
+## Hit thud length (seconds). It fades out over this time.
+@export var thud_length: float = 0.3
 
 @export_group("Look")
 ## Size of the orb body and its hitbox.
@@ -82,6 +108,9 @@ var _time: float = 0.0
 ## Visual-only lag behind light_radius, tweened back to 0 so the light swells instead of snapping.
 var _swell_offset: float = 0.0
 var _pickup_tween: Tween
+var _hum: AudioStreamPlayer
+var _chime: AudioStreamPlayer
+var _thud: AudioStreamPlayer
 var _light: PointLight2D
 
 
@@ -107,6 +136,15 @@ func _ready() -> void:
 	_light.energy = light_energy
 	add_child(_light)
 
+	# AudioStreamPlayer plays a sound with no position (same volume anywhere on screen).
+	_hum = _add_sound(Tone.hum(hum_hz, 20), -80.0)
+	# Loops forever; we change its volume and pitch every frame. Skipped on the "Dummy" audio
+	# driver (headless CLI checks), which never releases a looping sound and warns at exit.
+	if AudioServer.get_driver_name() != "Dummy":
+		_hum.play()
+	_chime = _add_sound(Tone.blip(chime_hz.x, chime_hz.y, chime_length), chime_volume_db)
+	_thud = _add_sound(Tone.blip(thud_hz.x, thud_hz.y, thud_length), thud_volume_db)
+
 	set_light(start_radius)
 
 
@@ -128,6 +166,7 @@ func _physics_process(delta: float) -> void:
 	var warn_from: float = fast_threshold * warn_start_fraction
 	warning = 0.0 if _hit_timer > 0.0 else clampf(
 		remap(velocity.length(), warn_from, fast_threshold, 0.0, 1.0), 0.0, 1.0)
+	_update_hum()
 	set_light(light_radius - drain_per_second * delta)
 	queue_redraw()
 
@@ -156,6 +195,7 @@ func _play_pickup_feedback(gained: float) -> void:
 	_pickup_tween.tween_property(self, "_swell_offset", 0.0, swell_time) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_pickup_tween.tween_property(_light, "energy", light_energy, flash_time).from(flash_energy)
+	_chime.play()
 
 
 func take_hit(from_position: Vector2) -> void:
@@ -164,6 +204,7 @@ func take_hit(from_position: Vector2) -> void:
 	_hit_timer = hit_cooldown
 	velocity = (global_position - from_position).normalized() * knockback
 	set_light(light_radius - hit_drain)
+	_thud.play()
 	hurt.emit()
 
 
@@ -176,6 +217,8 @@ func stop() -> void:
 	if _pickup_tween:
 		_pickup_tween.kill()
 	_swell_offset = 0.0
+	if _hum:
+		_hum.volume_db = -80.0  # hush the hum once the orb stops for good
 	if _light:
 		_light.energy = light_energy
 	queue_redraw()
@@ -190,6 +233,22 @@ func set_light(value: float) -> void:
 		if _light:
 			_light.energy = 0.4
 		died.emit()
+
+
+func _add_sound(stream: AudioStream, volume_db: float) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = volume_db
+	add_child(player)
+	return player
+
+
+## The hum gets louder and higher as you speed up. linear_to_db() converts a 0..1
+## loudness into decibels, which is what volume_db expects.
+func _update_hum() -> void:
+	var k: float = clampf(velocity.length() / max_speed, 0.0, 1.0)
+	_hum.volume_db = linear_to_db(maxf(lerpf(hum_quiet, hum_loud, k), 0.0001))
+	_hum.pitch_scale = lerpf(hum_pitch_low, hum_pitch_high, k)
 
 
 ## The light size you see: the real light_radius, minus any swell still catching up.
