@@ -3,6 +3,8 @@ extends CharacterBody2D
 ## The glowing orb: floaty inertia movement, a shrinking light radius, and "too fast" detection.
 
 signal died
+## Emitted when a shadow hits the orb. Main listens to it for camera shake and hit-stop.
+signal hurt
 
 const LIGHT_TEXTURE_SIZE: int = 256
 
@@ -162,6 +164,7 @@ func take_hit(from_position: Vector2) -> void:
 	_hit_timer = hit_cooldown
 	velocity = (global_position - from_position).normalized() * knockback
 	set_light(light_radius - hit_drain)
+	hurt.emit()
 
 
 ## Freezes the orb in place (used when the player wins).
