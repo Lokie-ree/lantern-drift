@@ -16,7 +16,7 @@ script = ExtResource("1_main")
 [node name="Level1" type="Node2D" parent="Levels"]
 script = ExtResource("7_level")
 level_name = "The Drift"
-drain_per_second = 11.0
+drain_per_second = 10.0
 
 [node name="PlayerStart" type="Marker2D" parent="Levels/Level1"]
 position = Vector2(200, 400)
@@ -123,11 +123,6 @@ position = Vector2(1850, 420)
 script = ExtResource("6_shadow")
 patrol_offset = Vector2(300, 0)
 chase_speed = 235.0
-
-[node name="ShadowLedge" type="Area2D" parent="Levels/Level1/Shadows"]
-position = Vector2(1720, 1180)
-script = ExtResource("6_shadow")
-patrol_offset = Vector2(480, 0)
 
 [node name="Level2" type="Node2D" parent="Levels"]
 position = Vector2(0, 1800)
