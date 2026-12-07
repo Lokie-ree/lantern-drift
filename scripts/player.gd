@@ -31,6 +31,16 @@ const LIGHT_TEXTURE_SIZE: int = 256
 @export var hit_cooldown: float = 1.0
 ## Push-back speed when a shadow hits you.
 @export var knockback: float = 380.0
+## Normal brightness of the orb's light.
+@export var light_energy: float = 1.3
+
+@export_group("Pickup Feedback")
+## Seconds for the light to swell out to its new size after a shard. Gameplay light is added instantly.
+@export var swell_time: float = 0.4
+## Brightness of the flash when you grab a shard.
+@export var flash_energy: float = 2.2
+## Seconds for the flash to fade back to normal brightness.
+@export var flash_time: float = 0.3
 
 @export_group("Look")
 ## Size of the orb body and its hitbox.
@@ -67,6 +77,9 @@ var warning: float = 0.0
 
 var _hit_timer: float = 0.0
 var _time: float = 0.0
+## Visual-only lag behind light_radius, tweened back to 0 so the light swells instead of snapping.
+var _swell_offset: float = 0.0
+var _pickup_tween: Tween
 var _light: PointLight2D
 
 
@@ -89,7 +102,7 @@ func _ready() -> void:
 	_light = PointLight2D.new()
 	_light.texture = _make_light_texture()
 	_light.color = orb_color
-	_light.energy = 1.3
+	_light.energy = light_energy
 	add_child(_light)
 
 	set_light(start_radius)
@@ -126,7 +139,21 @@ func is_alive() -> bool:
 
 
 func add_light(amount: float) -> void:
+	var before: float = light_radius
 	set_light(light_radius + amount)
+	_play_pickup_feedback(light_radius - before)
+
+
+## A Tween animates properties over time. This one runs two in parallel:
+## the light swells out to its new size, and its brightness flashes and fades back.
+func _play_pickup_feedback(gained: float) -> void:
+	if _pickup_tween:
+		_pickup_tween.kill()  # a second shard mid-swell restarts from where the light is now
+	_swell_offset -= gained
+	_pickup_tween = create_tween().set_parallel(true)
+	_pickup_tween.tween_property(self, "_swell_offset", 0.0, swell_time) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_pickup_tween.tween_property(_light, "energy", light_energy, flash_time).from(flash_energy)
 
 
 func take_hit(from_position: Vector2) -> void:
@@ -143,18 +170,28 @@ func stop() -> void:
 	is_fast = false
 	warning = 0.0
 	velocity = Vector2.ZERO
+	if _pickup_tween:
+		_pickup_tween.kill()
+	_swell_offset = 0.0
+	if _light:
+		_light.energy = light_energy
 	queue_redraw()
 
 
 func set_light(value: float) -> void:
 	light_radius = clampf(value, 0.0, max_radius)
 	if _light:
-		_light.texture_scale = light_radius / (LIGHT_TEXTURE_SIZE * 0.5)
+		_light.texture_scale = get_display_radius() / (LIGHT_TEXTURE_SIZE * 0.5)
 	if alive and light_radius <= lose_radius:
 		stop()
 		if _light:
 			_light.energy = 0.4
 		died.emit()
+
+
+## The light size you see: the real light_radius, minus any swell still catching up.
+func get_display_radius() -> float:
+	return maxf(light_radius + _swell_offset, 0.0)
 
 
 func _read_input() -> Vector2:
@@ -186,7 +223,7 @@ func _draw() -> void:
 	if _hit_timer > 0.0 and int(_hit_timer * 12.0) % 2 == 0:
 		body_color.a = 0.3
 	# Faint ring showing the edge of your light (your "health").
-	var ring_radius: float = start_radius if Engine.is_editor_hint() else light_radius
+	var ring_radius: float = start_radius if Engine.is_editor_hint() else get_display_radius()
 	draw_arc(Vector2.ZERO, ring_radius, 0.0, TAU, 64, Color(orb_color, 0.18), 2.0)
 	_draw_warning_ring(body_color)
 	draw_circle(Vector2.ZERO, orb_radius, body_color)
