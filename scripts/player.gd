@@ -43,11 +43,30 @@ const LIGHT_TEXTURE_SIZE: int = 256
 ## Orb color while moving too fast.
 @export var fast_color: Color = Color(1.0, 0.35, 0.3)
 
+@export_group("Speed Warning")
+## The warning starts at this fraction of fast_threshold (0.7 = 70%). Below it, no warning.
+@export_range(0.0, 1.0, 0.05) var warn_start_fraction: float = 0.7
+## Warning ring radius when the warning starts (pixels). It shrinks toward the orb as you near the limit.
+@export var ring_start_radius: float = 34.0
+## Warning ring radius right at the speed limit (pixels).
+@export var ring_end_radius: float = 18.0
+## Warning ring line width (pixels).
+@export var ring_width: float = 2.5
+## Ring opacity when the warning starts. It fades up to fully opaque at the limit.
+@export_range(0.0, 1.0, 0.05) var ring_start_alpha: float = 0.15
+## How fast the ring pulses while you're over the limit (radians per second).
+@export var over_pulse_speed: float = 14.0
+## How far the ring swells while pulsing over the limit (pixels).
+@export var over_pulse_size: float = 4.0
+
 var light_radius: float = 0.0
 var is_fast: bool = false
 var alive: bool = true
+## 0 = safe, 1 = at the speed limit. Drives the orb color and warning ring.
+var warning: float = 0.0
 
 var _hit_timer: float = 0.0
+var _time: float = 0.0
 var _light: PointLight2D
 
 
@@ -89,6 +108,11 @@ func _physics_process(delta: float) -> void:
 	_hit_timer = maxf(_hit_timer - delta, 0.0)
 	# Knockback is involuntary, so it never counts as "too fast" (prevents chain hits).
 	is_fast = velocity.length() > fast_threshold and _hit_timer <= 0.0
+	_time += delta
+	# remap() turns speed into 0..1 across the warning band; clampf keeps it there.
+	var warn_from: float = fast_threshold * warn_start_fraction
+	warning = 0.0 if _hit_timer > 0.0 else clampf(
+		remap(velocity.length(), warn_from, fast_threshold, 0.0, 1.0), 0.0, 1.0)
 	set_light(light_radius - drain_per_second * delta)
 	queue_redraw()
 
@@ -117,6 +141,7 @@ func take_hit(from_position: Vector2) -> void:
 func stop() -> void:
 	alive = false
 	is_fast = false
+	warning = 0.0
 	velocity = Vector2.ZERO
 	queue_redraw()
 
@@ -156,11 +181,25 @@ func _make_light_texture() -> GradientTexture2D:
 
 
 func _draw() -> void:
-	var body_color: Color = fast_color if is_fast else orb_color
+	# Color.lerp() blends two colors: 0 = orb_color, 1 = fast_color.
+	var body_color: Color = fast_color if is_fast else orb_color.lerp(fast_color, warning)
 	if _hit_timer > 0.0 and int(_hit_timer * 12.0) % 2 == 0:
 		body_color.a = 0.3
 	# Faint ring showing the edge of your light (your "health").
 	var ring_radius: float = start_radius if Engine.is_editor_hint() else light_radius
 	draw_arc(Vector2.ZERO, ring_radius, 0.0, TAU, 64, Color(orb_color, 0.18), 2.0)
+	_draw_warning_ring(body_color)
 	draw_circle(Vector2.ZERO, orb_radius, body_color)
 	draw_circle(Vector2.ZERO, orb_radius * 0.45, Color(1, 1, 1, body_color.a))
+
+
+## A ring that closes in on the orb as you near the speed limit, then pulses while you're over it.
+func _draw_warning_ring(body_color: Color) -> void:
+	if is_fast:
+		var pulse: float = 0.5 + 0.5 * sin(_time * over_pulse_speed)
+		draw_arc(Vector2.ZERO, ring_end_radius + pulse * over_pulse_size, 0.0, TAU, 40,
+			Color(fast_color, 0.7 + 0.3 * pulse), ring_width + 1.0)
+	elif warning > 0.0:
+		var radius: float = lerpf(ring_start_radius, ring_end_radius, warning)
+		var alpha: float = lerpf(ring_start_alpha, 1.0, warning)
+		draw_arc(Vector2.ZERO, radius, 0.0, TAU, 40, Color(body_color, alpha), ring_width)
