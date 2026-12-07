@@ -133,7 +133,7 @@ patrol_offset = Vector2(480, 0)
 position = Vector2(0, 1800)
 script = ExtResource("7_level")
 level_name = "The Narrows"
-drain_per_second = 11.5
+drain_per_second = 10.5
 
 [node name="PlayerStart" type="Marker2D" parent="Levels/Level2"]
 position = Vector2(200, 220)
@@ -234,16 +234,19 @@ script = ExtResource("3_shard")
 position = Vector2(1900, 1100)
 script = ExtResource("3_shard")
 
+[node name="Shard9" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(700, 600)
+script = ExtResource("3_shard")
+
+[node name="Shard10" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(500, 1200)
+script = ExtResource("3_shard")
+
 [node name="Exit" type="Area2D" parent="Levels/Level2"]
 position = Vector2(2250, 1200)
 script = ExtResource("4_exit")
 
 [node name="Shadows" type="Node2D" parent="Levels/Level2"]
-
-[node name="ShadowTop" type="Area2D" parent="Levels/Level2/Shadows"]
-position = Vector2(1000, 380)
-script = ExtResource("6_shadow")
-patrol_offset = Vector2(0, -300)
 
 [node name="ShadowTurn1" type="Area2D" parent="Levels/Level2/Shadows"]
 position = Vector2(2200, 250)
@@ -378,6 +381,14 @@ script = ExtResource("3_shard")
 
 [node name="Shard10" type="Area2D" parent="Levels/Level3/Shards"]
 position = Vector2(2650, 900)
+script = ExtResource("3_shard")
+
+[node name="Shard11" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(300, 450)
+script = ExtResource("3_shard")
+
+[node name="Shard12" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(2000, 1000)
 script = ExtResource("3_shard")
 
 [node name="Exit" type="Area2D" parent="Levels/Level3"]

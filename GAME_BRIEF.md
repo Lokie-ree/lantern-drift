@@ -33,8 +33,8 @@ You are a small glowing orb drifting through a dark cavern. Your light is your l
 ## Graybox scope (what exists now)
 - Three hand-placed levels that get harder. Each one starts at full light:
   1. **The Drift**: three zig-zag dividers. 8 shards, 5 shadows, drain 11/s.
-  2. **The Narrows**: three long switchback corridors with pillars for cover. 8 shards, 6 shadows, drain 11.5/s.
-  3. **The Deep**: a bigger cavern with four columns and cover ledges. 10 shards, 7 shadows, drain 12/s, and a faster exit guard.
+  2. **The Narrows**: three long switchback corridors with pillars for cover. 10 shards, 5 shadows, drain 10.5/s. (The first version had 8 shards, 6 shadows, and 11.5/s, and Randall couldn't beat it in 5 tries. Its route is about 2.6 times longer than level 1's.)
+  3. **The Deep**: a bigger cavern with four columns and cover ledges. 12 shards, 7 shadows, drain 12/s, and a faster exit guard.
 - Reaching the exit clears the level. Press **Enter** for the next level, or **R** to replay. Clearing level 3 wins the game.
 - Darkness via CanvasModulate, with the orb's PointLight2D as your light radius.
 - HUD: light value, a "too fast" warning, and win/lose messages. Press **R** to restart.
