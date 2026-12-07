@@ -1,0 +1,46 @@
+# Lantern Drift — Game Brief (v0.1 graybox)
+
+## One-line pitch
+You are a small glowing orb drifting through a dark cavern. Your light is your life: it shrinks every second, light shards restore it, and shadows hunt you if you move carelessly fast.
+
+## Core loop
+1. **Drift**: steer the orb with gentle thrust and glide on its momentum.
+2. **Collect**: grab light shards (they glimmer in the dark) to grow your light radius.
+3. **Sneak**: get past patrolling shadows by keeping your speed down.
+4. **Escape**: find the exit portal before your light goes out.
+
+## Movement feel: floaty inertia
+- WASD or arrow keys add **thrust**. The orb accelerates gradually and glides to a stop when you let go.
+- A **speed limit** sits below top speed. Holding a direction for more than about half a second pushes you past it.
+- Skill expression: tapping and feathering input to drift quietly, versus committing to a fast burst.
+- Visual tell: the orb turns **red** while you're too fast, and the HUD warns you.
+
+## Win condition: reach the exit
+- A pulsing green portal sits at the far end of the cavern. Touching it wins the run.
+- Shards are **fuel**, not a checklist. You only need enough of them to get there.
+
+## Lose condition: light runs out
+- Your light radius drains constantly.
+- Touching a shadow removes a big chunk of light, knocks you back, and gives you a short invulnerability flicker. The knockback never counts as "too fast", so one hit can't chain into another.
+- When your light shrinks to the minimum radius, the run ends.
+
+## Hazards: shadows that chase while you're fast
+- Each shadow patrols back and forth between two points.
+- If you are **moving too fast**, **within its detection radius**, and **in its line of sight** (walls block it), it breaks patrol and chases you. Its eyes turn red.
+- Slow down and, after a brief moment, it loses interest and drifts back to its patrol.
+- Each shadow is **leashed** to its home area and won't chase you across the whole map.
+
+## Graybox scope (what exists now)
+- One hand-placed cavern: boundary walls and three zig-zag dividers.
+- 8 shards, 5 shadows, 1 exit.
+- Darkness via CanvasModulate, with the orb's PointLight2D as your light radius.
+- HUD: light value, a "too fast" warning, and win/lose messages. Press **R** to restart.
+- Every gameplay number is an `@export` variable you can tune in the Inspector.
+
+## Out of scope for now
+Art, sound, menus, multiple levels, save data.
+
+## Tuning questions to answer by playtesting
+- Is the drain rate tense but fair? (2026-12-06 tuning history: the original, 9/s drain and 55 per shard, was too easy once the map was learned. A hard pass at 13/s, 40 per shard, and 6 shadows felt almost unfair. The current middle ground is 11/s drain, about 20 s from start light to empty with no shards, and 48 per shard.)
+- Is "too fast" easy to read and easy to avoid on purpose?
+- Do shadows feel threatening without feeling unfair?
