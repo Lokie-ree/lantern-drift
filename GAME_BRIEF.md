@@ -31,14 +31,17 @@ You are a small glowing orb drifting through a dark cavern. Your light is your l
 - Each shadow is **leashed** to its home area and won't chase you across the whole map.
 
 ## Graybox scope (what exists now)
-- One hand-placed cavern: boundary walls and three zig-zag dividers.
-- 8 shards, 5 shadows, 1 exit.
+- Three hand-placed levels that get harder. Each one starts at full light:
+  1. **The Drift**: three zig-zag dividers. 8 shards, 5 shadows, drain 11/s.
+  2. **The Narrows**: three long switchback corridors with pillars for cover. 8 shards, 6 shadows, drain 11.5/s.
+  3. **The Deep**: a bigger cavern with four columns and cover ledges. 10 shards, 7 shadows, drain 12/s, and a faster exit guard.
+- Reaching the exit clears the level. Press **Enter** for the next level, or **R** to replay. Clearing level 3 wins the game.
 - Darkness via CanvasModulate, with the orb's PointLight2D as your light radius.
 - HUD: light value, a "too fast" warning, and win/lose messages. Press **R** to restart.
 - Every gameplay number is an `@export` variable you can tune in the Inspector.
 
 ## Out of scope for now
-Art, sound, menus, multiple levels, save data.
+Art, sound, menus, save data, carrying light between levels.
 
 ## Tuning questions to answer by playtesting
 - Is the drain rate tense but fair? (2026-12-06 tuning history: the original, 9/s drain and 55 per shard, was too easy once the map was learned. A hard pass at 13/s, 40 per shard, and 6 shadows felt almost unfair. The current middle ground is 11/s drain, about 20 s from start light to empty with no shards, and 48 per shard.)

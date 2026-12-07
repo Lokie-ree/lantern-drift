@@ -6,89 +6,421 @@
 [ext_resource type="Script" path="res://scripts/exit_portal.gd" id="4_exit"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="5_player"]
 [ext_resource type="Script" path="res://scripts/shadow.gd" id="6_shadow"]
+[ext_resource type="Script" path="res://scripts/level.gd" id="7_level"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Walls" type="Node2D" parent="."]
+[node name="Levels" type="Node2D" parent="."]
 
-[node name="WallTop" type="StaticBody2D" parent="Walls"]
+[node name="Level1" type="Node2D" parent="Levels"]
+script = ExtResource("7_level")
+level_name = "The Drift"
+drain_per_second = 11.0
+
+[node name="PlayerStart" type="Marker2D" parent="Levels/Level1"]
+position = Vector2(200, 400)
+
+[node name="Walls" type="Node2D" parent="Levels/Level1"]
+
+[node name="WallTop" type="StaticBody2D" parent="Levels/Level1/Walls"]
 position = Vector2(1200, 0)
 script = ExtResource("2_wall")
 size = Vector2(2440, 40)
 
-[node name="WallBottom" type="StaticBody2D" parent="Walls"]
+[node name="WallBottom" type="StaticBody2D" parent="Levels/Level1/Walls"]
 position = Vector2(1200, 1400)
 script = ExtResource("2_wall")
 size = Vector2(2440, 40)
 
-[node name="WallLeft" type="StaticBody2D" parent="Walls"]
+[node name="WallLeft" type="StaticBody2D" parent="Levels/Level1/Walls"]
 position = Vector2(0, 700)
 script = ExtResource("2_wall")
 size = Vector2(40, 1440)
 
-[node name="WallRight" type="StaticBody2D" parent="Walls"]
+[node name="WallRight" type="StaticBody2D" parent="Levels/Level1/Walls"]
 position = Vector2(2400, 700)
 script = ExtResource("2_wall")
 size = Vector2(40, 1440)
 
-[node name="Divider1" type="StaticBody2D" parent="Walls"]
+[node name="Divider1" type="StaticBody2D" parent="Levels/Level1/Walls"]
 position = Vector2(600, 450)
 script = ExtResource("2_wall")
 size = Vector2(40, 700)
 
-[node name="Divider2" type="StaticBody2D" parent="Walls"]
+[node name="Divider2" type="StaticBody2D" parent="Levels/Level1/Walls"]
 position = Vector2(1100, 950)
 script = ExtResource("2_wall")
 size = Vector2(40, 700)
 
-[node name="Divider3" type="StaticBody2D" parent="Walls"]
+[node name="Divider3" type="StaticBody2D" parent="Levels/Level1/Walls"]
 position = Vector2(1600, 450)
 script = ExtResource("2_wall")
 size = Vector2(40, 700)
 
-[node name="Ledge" type="StaticBody2D" parent="Walls"]
+[node name="Ledge" type="StaticBody2D" parent="Levels/Level1/Walls"]
 position = Vector2(1950, 1000)
 script = ExtResource("2_wall")
 size = Vector2(300, 40)
 
-[node name="Shards" type="Node2D" parent="."]
+[node name="Shards" type="Node2D" parent="Levels/Level1"]
 
-[node name="Shard1" type="Area2D" parent="Shards"]
+[node name="Shard1" type="Area2D" parent="Levels/Level1/Shards"]
 position = Vector2(320, 1150)
 script = ExtResource("3_shard")
 
-[node name="Shard2" type="Area2D" parent="Shards"]
+[node name="Shard2" type="Area2D" parent="Levels/Level1/Shards"]
 position = Vector2(780, 1200)
 script = ExtResource("3_shard")
 
-[node name="Shard3" type="Area2D" parent="Shards"]
+[node name="Shard3" type="Area2D" parent="Levels/Level1/Shards"]
 position = Vector2(850, 300)
 script = ExtResource("3_shard")
 
-[node name="Shard4" type="Area2D" parent="Shards"]
+[node name="Shard4" type="Area2D" parent="Levels/Level1/Shards"]
 position = Vector2(1250, 220)
 script = ExtResource("3_shard")
 
-[node name="Shard5" type="Area2D" parent="Shards"]
+[node name="Shard5" type="Area2D" parent="Levels/Level1/Shards"]
 position = Vector2(1350, 1150)
 script = ExtResource("3_shard")
 
-[node name="Shard6" type="Area2D" parent="Shards"]
+[node name="Shard6" type="Area2D" parent="Levels/Level1/Shards"]
 position = Vector2(1780, 1200)
 script = ExtResource("3_shard")
 
-[node name="Shard7" type="Area2D" parent="Shards"]
+[node name="Shard7" type="Area2D" parent="Levels/Level1/Shards"]
 position = Vector2(1900, 650)
 script = ExtResource("3_shard")
 
-[node name="Shard8" type="Area2D" parent="Shards"]
+[node name="Shard8" type="Area2D" parent="Levels/Level1/Shards"]
 position = Vector2(2150, 1200)
 script = ExtResource("3_shard")
 
-[node name="Exit" type="Area2D" parent="."]
+[node name="Exit" type="Area2D" parent="Levels/Level1"]
 position = Vector2(2250, 250)
 script = ExtResource("4_exit")
+
+[node name="Shadows" type="Node2D" parent="Levels/Level1"]
+
+[node name="ShadowGap1" type="Area2D" parent="Levels/Level1/Shadows"]
+position = Vector2(420, 1050)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(360, 0)
+
+[node name="ShadowUpper" type="Area2D" parent="Levels/Level1/Shadows"]
+position = Vector2(950, 250)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, 280)
+
+[node name="ShadowGap3" type="Area2D" parent="Levels/Level1/Shadows"]
+position = Vector2(1400, 900)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, 330)
+
+[node name="ShadowExit" type="Area2D" parent="Levels/Level1/Shadows"]
+position = Vector2(1850, 420)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(300, 0)
+chase_speed = 235.0
+
+[node name="ShadowLedge" type="Area2D" parent="Levels/Level1/Shadows"]
+position = Vector2(1720, 1180)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(480, 0)
+
+[node name="Level2" type="Node2D" parent="Levels"]
+position = Vector2(0, 1800)
+script = ExtResource("7_level")
+level_name = "The Narrows"
+drain_per_second = 11.5
+
+[node name="PlayerStart" type="Marker2D" parent="Levels/Level2"]
+position = Vector2(200, 220)
+
+[node name="Walls" type="Node2D" parent="Levels/Level2"]
+
+[node name="WallTop" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(1200, 0)
+script = ExtResource("2_wall")
+size = Vector2(2440, 40)
+
+[node name="WallBottom" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(1200, 1400)
+script = ExtResource("2_wall")
+size = Vector2(2440, 40)
+
+[node name="WallLeft" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(0, 700)
+script = ExtResource("2_wall")
+size = Vector2(40, 1440)
+
+[node name="WallRight" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(2400, 700)
+script = ExtResource("2_wall")
+size = Vector2(40, 1440)
+
+[node name="ShelfUpper" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(1000, 450)
+script = ExtResource("2_wall")
+size = Vector2(2000, 40)
+
+[node name="ShelfLower" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(1400, 950)
+script = ExtResource("2_wall")
+size = Vector2(2000, 40)
+
+[node name="PillarTop1" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(700, 120)
+script = ExtResource("2_wall")
+size = Vector2(40, 200)
+
+[node name="PillarTop2" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(1300, 330)
+script = ExtResource("2_wall")
+size = Vector2(40, 200)
+
+[node name="PillarMid1" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(1600, 570)
+script = ExtResource("2_wall")
+size = Vector2(40, 200)
+
+[node name="PillarMid2" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(900, 830)
+script = ExtResource("2_wall")
+size = Vector2(40, 200)
+
+[node name="PillarLow1" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(900, 1080)
+script = ExtResource("2_wall")
+size = Vector2(40, 200)
+
+[node name="PillarLow2" type="StaticBody2D" parent="Levels/Level2/Walls"]
+position = Vector2(1500, 1270)
+script = ExtResource("2_wall")
+size = Vector2(40, 220)
+
+[node name="Shards" type="Node2D" parent="Levels/Level2"]
+
+[node name="Shard1" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(450, 330)
+script = ExtResource("3_shard")
+
+[node name="Shard2" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(1000, 120)
+script = ExtResource("3_shard")
+
+[node name="Shard3" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(1700, 250)
+script = ExtResource("3_shard")
+
+[node name="Shard4" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(2200, 700)
+script = ExtResource("3_shard")
+
+[node name="Shard5" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(1250, 700)
+script = ExtResource("3_shard")
+
+[node name="Shard6" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(250, 700)
+script = ExtResource("3_shard")
+
+[node name="Shard7" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(1200, 1250)
+script = ExtResource("3_shard")
+
+[node name="Shard8" type="Area2D" parent="Levels/Level2/Shards"]
+position = Vector2(1900, 1100)
+script = ExtResource("3_shard")
+
+[node name="Exit" type="Area2D" parent="Levels/Level2"]
+position = Vector2(2250, 1200)
+script = ExtResource("4_exit")
+
+[node name="Shadows" type="Node2D" parent="Levels/Level2"]
+
+[node name="ShadowTop" type="Area2D" parent="Levels/Level2/Shadows"]
+position = Vector2(1000, 380)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, -300)
+
+[node name="ShadowTurn1" type="Area2D" parent="Levels/Level2/Shadows"]
+position = Vector2(2200, 250)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, 500)
+
+[node name="ShadowMid" type="Area2D" parent="Levels/Level2/Shadows"]
+position = Vector2(1900, 800)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(-700, 0)
+
+[node name="ShadowTurn2" type="Area2D" parent="Levels/Level2/Shadows"]
+position = Vector2(600, 520)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, 340)
+
+[node name="ShadowLow" type="Area2D" parent="Levels/Level2/Shadows"]
+position = Vector2(700, 1300)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, -280)
+
+[node name="ShadowExit" type="Area2D" parent="Levels/Level2/Shadows"]
+position = Vector2(1800, 1150)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(350, 0)
+chase_speed = 235.0
+
+[node name="Level3" type="Node2D" parent="Levels"]
+position = Vector2(0, 3600)
+script = ExtResource("7_level")
+level_name = "The Deep"
+cavern_size = Vector2(2800, 1600)
+drain_per_second = 12.0
+
+[node name="PlayerStart" type="Marker2D" parent="Levels/Level3"]
+position = Vector2(200, 200)
+
+[node name="Walls" type="Node2D" parent="Levels/Level3"]
+
+[node name="WallTop" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(1400, 0)
+script = ExtResource("2_wall")
+size = Vector2(2840, 40)
+
+[node name="WallBottom" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(1400, 1600)
+script = ExtResource("2_wall")
+size = Vector2(2840, 40)
+
+[node name="WallLeft" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(0, 800)
+script = ExtResource("2_wall")
+size = Vector2(40, 1640)
+
+[node name="WallRight" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(2800, 800)
+script = ExtResource("2_wall")
+size = Vector2(40, 1640)
+
+[node name="Divider1" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(700, 600)
+script = ExtResource("2_wall")
+size = Vector2(40, 1160)
+
+[node name="Divider2" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(1400, 1000)
+script = ExtResource("2_wall")
+size = Vector2(40, 1160)
+
+[node name="Divider3" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(2100, 600)
+script = ExtResource("2_wall")
+size = Vector2(40, 1160)
+
+[node name="Cover1" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(350, 800)
+script = ExtResource("2_wall")
+size = Vector2(240, 40)
+
+[node name="Cover2" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(1050, 700)
+script = ExtResource("2_wall")
+size = Vector2(240, 40)
+
+[node name="Cover3" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(1750, 900)
+script = ExtResource("2_wall")
+size = Vector2(240, 40)
+
+[node name="Cover4" type="StaticBody2D" parent="Levels/Level3/Walls"]
+position = Vector2(2450, 700)
+script = ExtResource("2_wall")
+size = Vector2(240, 40)
+
+[node name="Shards" type="Node2D" parent="Levels/Level3"]
+
+[node name="Shard1" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(400, 1100)
+script = ExtResource("3_shard")
+
+[node name="Shard2" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(900, 1450)
+script = ExtResource("3_shard")
+
+[node name="Shard3" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(1250, 1000)
+script = ExtResource("3_shard")
+
+[node name="Shard4" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(1100, 250)
+script = ExtResource("3_shard")
+
+[node name="Shard5" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(1750, 500)
+script = ExtResource("3_shard")
+
+[node name="Shard6" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(1900, 1450)
+script = ExtResource("3_shard")
+
+[node name="Shard7" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(2450, 1300)
+script = ExtResource("3_shard")
+
+[node name="Shard8" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(2300, 450)
+script = ExtResource("3_shard")
+
+[node name="Shard9" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(1600, 1350)
+script = ExtResource("3_shard")
+
+[node name="Shard10" type="Area2D" parent="Levels/Level3/Shards"]
+position = Vector2(2650, 900)
+script = ExtResource("3_shard")
+
+[node name="Exit" type="Area2D" parent="Levels/Level3"]
+position = Vector2(2600, 180)
+script = ExtResource("4_exit")
+
+[node name="Shadows" type="Node2D" parent="Levels/Level3"]
+
+[node name="ShadowStart" type="Area2D" parent="Levels/Level3/Shadows"]
+position = Vector2(350, 1000)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, 400)
+
+[node name="ShadowGap1" type="Area2D" parent="Levels/Level3/Shadows"]
+position = Vector2(850, 1400)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(450, 0)
+
+[node name="ShadowClimb" type="Area2D" parent="Levels/Level3/Shadows"]
+position = Vector2(900, 300)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, 300)
+
+[node name="ShadowGap2" type="Area2D" parent="Levels/Level3/Shadows"]
+position = Vector2(1700, 200)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(300, 0)
+
+[node name="ShadowDrop" type="Area2D" parent="Levels/Level3/Shadows"]
+position = Vector2(1750, 1200)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, 300)
+
+[node name="ShadowRise" type="Area2D" parent="Levels/Level3/Shadows"]
+position = Vector2(2450, 1000)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(0, 400)
+
+[node name="ShadowExit" type="Area2D" parent="Levels/Level3/Shadows"]
+position = Vector2(2350, 300)
+script = ExtResource("6_shadow")
+patrol_offset = Vector2(300, 0)
+chase_speed = 245.0
 
 [node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(200, 400)
@@ -96,39 +428,7 @@ script = ExtResource("5_player")
 drain_per_second = 11.0
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-limit_left = -40
-limit_top = -40
-limit_right = 2440
-limit_bottom = 1440
 position_smoothing_enabled = true
-
-[node name="Shadows" type="Node2D" parent="."]
-
-[node name="ShadowGap1" type="Area2D" parent="Shadows"]
-position = Vector2(420, 1050)
-script = ExtResource("6_shadow")
-patrol_offset = Vector2(360, 0)
-
-[node name="ShadowUpper" type="Area2D" parent="Shadows"]
-position = Vector2(950, 250)
-script = ExtResource("6_shadow")
-patrol_offset = Vector2(0, 280)
-
-[node name="ShadowGap3" type="Area2D" parent="Shadows"]
-position = Vector2(1400, 900)
-script = ExtResource("6_shadow")
-patrol_offset = Vector2(0, 330)
-
-[node name="ShadowExit" type="Area2D" parent="Shadows"]
-position = Vector2(1850, 420)
-script = ExtResource("6_shadow")
-patrol_offset = Vector2(300, 0)
-chase_speed = 235.0
-
-[node name="ShadowLedge" type="Area2D" parent="Shadows"]
-position = Vector2(1720, 1180)
-script = ExtResource("6_shadow")
-patrol_offset = Vector2(480, 0)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

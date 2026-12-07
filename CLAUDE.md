@@ -18,6 +18,7 @@ Tiny 2D Godot prototype. The design source of truth is `GAME_BRIEF.md`. Read it 
 
 ## Project conventions
 - Scripts live in `scripts/`. The single scene is `main.tscn`.
+- Levels are `Levels/LevelN` nodes in `main.tscn` (script `level.gd`), each with `PlayerStart`, `Walls`, `Shards`, `Exit`, and `Shadows`. They're stacked 1800 px apart vertically so they don't overlap in the editor. At runtime `main.gd` keeps only the level in `level_index` (a static var, so it survives a scene reload) and frees the rest.
 - Graybox visuals only: shapes drawn with `_draw()`. No imported art yet.
 - Scripts use `@tool` so shapes appear in the editor. Wrap all gameplay logic in `if Engine.is_editor_hint(): return`.
 - Collision shapes are created in code from the exported `size`, so visuals and hitboxes never drift apart.
