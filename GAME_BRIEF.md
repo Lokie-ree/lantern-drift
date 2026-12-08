@@ -89,6 +89,7 @@ What Randall loves as built, never changed without asking. Add the values behind
 ## Parking lot
 New ideas during a locked phase go here with a date. Reviewed only at the next Brief phase.
 - 2026-12-08: Level 2 plays harder than level 3 (about 3.5+ tries vs 3.25, and one tester quit on L2). Currents carry the difficulty. Reorder or rebalance in the next prototype.
+- 2026-12-08: A student asked for more levels "so he can outdo his classmate". It's a signal for competition and replay (times, scores, more levels). Candidate for prototype 2's Question.
 - 2026-12-08: Push the "mysterious" half of the Question further (the playtest found tension, not mystery).
 
 ## Out of scope for now

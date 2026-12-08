@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-08 | HUD cleanup, option B: no light number (your light circle is the meter), level name fades in and out, centered win/lose, controls only at the start of L1. Build paused while Randall reviews the process | Fits pillar 2 and pushes the unproven "mysterious" half of the Question | Randall |
 | 2026-12-08 | Phase 4 gate: **pass**. Start Phase 5 (Finish) with HUD cleanup on its list | 4 of 5 students finished all three levels, and both twists taught themselves | Randall |
 | 2026-12-08 | HUD light shows the light left above the death line, so it reads 0 when a run ends | It read about 23 at death, which looked like a bug | Randall |
 | 2026-12-08 | Park "L2 is harder than L3" for the next prototype | Currents carry the difficulty; reopening tuning now would stall Finish | Randall |
