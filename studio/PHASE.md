@@ -5,7 +5,7 @@
 **Gate to pass:** the done checklist below
 
 ## This phase's locked list
-- [ ] HUD cleanup, including the light number reaching 0 when a run ends
+- [x] HUD cleanup, option B: no light number (built 2026-12-08, waiting on Randall's playtest)
 - [ ] Title screen
 - [ ] Fades between levels
 - [ ] End screen with a victory summary and Play Again
