@@ -115,6 +115,7 @@ func _start_game() -> void:
 		return
 	_leaving = true
 	Main.level_index = 0
+	Main.reset_stats()  # a fresh run starts from zero
 	var tween: Tween = create_tween()
 	tween.tween_property(_fade, "color:a", 1.0, fade_out_time)
 	await tween.finished
