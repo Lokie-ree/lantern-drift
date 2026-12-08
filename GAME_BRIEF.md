@@ -45,6 +45,7 @@ You are a small glowing orb drifting through a dark cavern. Your light is your l
      - **Skill: timing. Quirk: watchers.** A watcher never moves. Its one cold eye sweeps a beam of real blue light back and forth (a 60–70° arc, 3 s per pass, a 0.6 s rest at each end). Walls block the beam. While you're inside it, it burns about 40 light per second, and its eye flares white. A low drone swells as the beam swings toward you, so you can hear it coming in the dark. The first watcher is near the start with no shadows around it, guarding a shard. The second guards the bottom of the third corridor, where a shadow patrols. One current in the second corridor flows up, with the route, at strength 300 (drift alone stays under the speed limit; thrusting with it does not).
 - Reaching the exit clears the level. Press **Enter** for the next level, or **R** to replay. Clearing level 3 wins the game.
 - Darkness via CanvasModulate, with the orb's PointLight2D as your light radius.
+- Controller support: the left stick (analog, 0.2 deadzone) or D-pad drifts; A continues (next level after a win, retry after a loss); Start restarts.
 - HUD: light value, a "too fast" warning, and win/lose messages. Press **R** to restart.
 - Every gameplay number is an `@export` variable you can tune in the Inspector.
 

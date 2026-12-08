@@ -19,6 +19,8 @@ const Tone = preload("res://scripts/tone.gd")
 @export var drag: float = 1.6
 ## Above this speed, nearby shadows notice you and chase.
 @export var fast_threshold: float = 230.0
+## Controller stick tilt (0..1) ignored as noise. Past it, thrust grows with the tilt.
+@export_range(0.0, 0.9, 0.05) var stick_deadzone: float = 0.2
 
 @export_group("Light")
 ## Light radius at the start of a run (pixels).
@@ -269,7 +271,9 @@ func get_display_radius() -> float:
 
 
 func _read_input() -> Vector2:
-	var arrows: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	# The built-in ui_ actions already include the left stick and D-pad. Passing our own
+	# deadzone keeps the stick analog: half a tilt gives half thrust, for gentle drifting.
+	var arrows: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down", stick_deadzone)
 	var wasd := Vector2(
 		float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
 		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))

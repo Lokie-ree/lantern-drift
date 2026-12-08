@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-08 | Add controller support mid-phase (analog stick + D-pad to drift, A to continue, Start to restart), and make it standard in every prototype after this | Several students will only playtest with a controller; the Phase 4 gate needs testers | Randall |
 | 2026-12-07 | Pause L2 middle-current tuning until another player tries round 1 | Still felt unfair to Randall, but it might be a keyboard-skill issue | Randall |
 | 2026-12-07 | L2 middle current, round 1: strength 400 → 260, and move its shadow's patrol out of the current (x 1600–1900) | Fighting the current and the shadow together was "brutal". Randall never reached the third current. | Randall |
 | 2026-12-07 | Adopt the trimmed studio kit (phases, scope lock, 2 tune rounds, decision log) | Too many critical decisions were being made on the fly | Randall |

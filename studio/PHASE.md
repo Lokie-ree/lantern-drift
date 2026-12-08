@@ -9,6 +9,7 @@
 - [x] L2 currents, built to the pillars (PR 8)
 - [ ] L2 middle current strength (tuning, see budget below)
 - [x] L3 watchers: sweeping gaze that burns your light, plus a current (built 2026-12-07, waiting on Randall's playtest)
+- [x] Controller support (added mid-phase 2026-12-08, see DECISIONS)
 - [ ] Student playtest
 
 ## Tune rounds (2 per target, then keep / cut / park)
