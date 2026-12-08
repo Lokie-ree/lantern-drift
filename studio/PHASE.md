@@ -14,7 +14,7 @@
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
 | --- | --- | --- |
-| L2 middle current strength | 0 of 2 | Open: weaken it? (400 → 260 proposed) |
+| L2 middle current strength | 1 of 2 | Round 1 built: 260 strength, shadow moved past the current. Waiting on Randall's playtest. |
 
 ## Done checklist (whole prototype, checked in Finish)
 - [ ] The Question has a written answer, even if it's "no"
