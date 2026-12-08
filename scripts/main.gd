@@ -37,6 +37,12 @@ extends Node2D
 ## Color of all HUD text. Pale and cool, so it doesn't compete with your warm light.
 @export var hud_color: Color = Color(0.82, 0.86, 0.95)
 
+@export_group("Fades")
+## Seconds to fade in from black when a level starts.
+@export var fade_in_time: float = 0.6
+## Seconds to fade to black before a restart or the next level.
+@export var fade_out_time: float = 0.4
+
 ## Which level is being played. Static, so it survives reloading the scene.
 static var level_index: int = 0
 
@@ -50,6 +56,8 @@ var level_count: int = 0
 var _state: String = "playing"
 var _shake_ends_ms: int = 0
 var _title_label: Label
+var _fade: ColorRect
+var _leaving: bool = false
 
 
 func _ready() -> void:
@@ -67,6 +75,7 @@ func _ready() -> void:
 	player.hurt.connect(_on_player_hurt)
 	level.get_exit().reached.connect(_on_exit_reached)
 	_setup_hud()
+	_setup_fade()
 
 
 func _pick_level() -> void:
@@ -136,11 +145,37 @@ func _unhandled_input(event: InputEvent) -> void:
 func _restart() -> void:
 	if _state == "won" and _is_last_level():
 		level_index = 0
-	get_tree().reload_current_scene()
+	_fade_out_and_reload()
 
 
 func _next_level() -> void:
 	level_index = 0 if _is_last_level() else level_index + 1
+	_fade_out_and_reload()
+
+
+## A full-screen black rectangle on its own CanvasLayer, above the HUD. Fading its alpha
+## to 0 reveals the level; fading it back to 1 hides the reload.
+func _setup_fade() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 10  # higher layers draw on top
+	add_child(layer)
+	_fade = ColorRect.new()
+	_fade.color = Color.BLACK
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_fade)
+	create_tween().tween_property(_fade, "color:a", 0.0, fade_in_time)
+
+
+func _fade_out_and_reload() -> void:
+	if _leaving:
+		return  # ignore extra presses while the screen is already fading out
+	_leaving = true
+	# Real seconds, so a restart pressed during hit-stop doesn't crawl at 5% speed.
+	var tween: Tween = create_tween().set_ignore_time_scale(true)
+	tween.tween_property(_fade, "color:a", 1.0, fade_out_time)
+	# await pauses this function until the tween's "finished" signal fires.
+	await tween.finished
 	get_tree().reload_current_scene()
 
 
