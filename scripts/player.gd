@@ -204,6 +204,12 @@ func apply_push(delta_velocity: Vector2) -> void:
 		velocity += delta_velocity
 
 
+## Called by watchers every physics frame while their gaze is on you.
+func burn_light(amount: float) -> void:
+	if alive:
+		set_light(light_radius - amount)
+
+
 func take_hit(from_position: Vector2) -> void:
 	if not alive or _hit_timer > 0.0:
 		return

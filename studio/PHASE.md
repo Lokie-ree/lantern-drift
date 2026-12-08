@@ -8,7 +8,7 @@
 - [x] L1 gaps closed (PR 7) and eased (PR 9)
 - [x] L2 currents, built to the pillars (PR 8)
 - [ ] L2 middle current strength (tuning, see budget below)
-- [ ] L3 watchers: sweeping gaze that burns your light, plus a few currents
+- [x] L3 watchers: sweeping gaze that burns your light, plus a current (built 2026-12-07, waiting on Randall's playtest)
 - [ ] Student playtest
 
 ## Tune rounds (2 per target, then keep / cut / park)
