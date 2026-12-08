@@ -207,6 +207,7 @@ size = Vector2(500, 410)
 position = Vector2(1275, 700)
 script = ExtResource("8_current")
 size = Vector2(550, 460)
+strength = 260.0
 
 [node name="CurrentLow" type="Area2D" parent="Levels/Level2/Currents"]
 position = Vector2(1950, 1175)
@@ -269,7 +270,7 @@ patrol_offset = Vector2(0, 500)
 [node name="ShadowMid" type="Area2D" parent="Levels/Level2/Shadows"]
 position = Vector2(1900, 800)
 script = ExtResource("6_shadow")
-patrol_offset = Vector2(-700, 0)
+patrol_offset = Vector2(-300, 0)
 
 [node name="ShadowTurn2" type="Area2D" parent="Levels/Level2/Shadows"]
 position = Vector2(600, 520)
