@@ -4,6 +4,12 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-08 | HUD cleanup, option B: no light number (your light circle is the meter), level name fades in and out, centered win/lose, controls only at the start of L1. Build paused while Randall reviews the process | Fits pillar 2 and pushes the unproven "mysterious" half of the Question | Randall |
+| 2026-12-08 | Phase 4 gate: **pass**. Start Phase 5 (Finish) with HUD cleanup on its list | 4 of 5 students finished all three levels, and both twists taught themselves | Randall |
+| 2026-12-08 | HUD light shows the light left above the death line, so it reads 0 when a run ends | It read about 23 at death, which looked like a bug | Randall |
+| 2026-12-08 | Park "L2 is harder than L3" for the next prototype | Currents carry the difficulty; reopening tuning now would stall Finish | Randall |
+| 2026-12-08 | Keep the L2 middle current at 260 (tune target closed after 1 round) | No student complained about it | Randall |
+| 2026-12-08 | The Question's answer is "partly": tense and thought-provoking, mystery unproven | Student playtest notes | Randall |
 | 2026-12-08 | Add controller support mid-phase (analog stick + D-pad to drift, A to continue, Start to restart), and make it standard in every prototype after this | Several students will only playtest with a controller; the Phase 4 gate needs testers | Randall |
 | 2026-12-07 | Pause L2 middle-current tuning until another player tries round 1 | Still felt unfair to Randall, but it might be a keyboard-skill issue | Randall |
 | 2026-12-07 | L2 middle current, round 1: strength 400 → 260, and move its shadow's patrol out of the current (x 1600–1900) | Fighting the current and the shadow together was "brutal". Randall never reached the third current. | Randall |

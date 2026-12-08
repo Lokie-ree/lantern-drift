@@ -3,6 +3,8 @@
 ## Question this prototype answers
 Can "your light is the only lens" make a small drift game feel mysterious?
 
+**Answer (student playtest, 2026-12-08): partly.** The light-only rule made it tense and thought-provoking, and players' brains were "engaged the entire time". Nobody described it as mysterious or creepy, though, so the mystery half is unproven. See `studio/PLAYTESTS.md`.
+
 ## Learning goal (Godot)
 Signals, tweens, `_draw()` graybox shapes, and code-generated audio in Godot 4.
 
@@ -70,13 +72,15 @@ The feel is mysterious. Level skills: 1 = drift and sneak, 2 = resist (currents)
 - [x] Shadows that chase when you're fast, with line of sight and a leash
 - [x] Three levels that get harder (The Drift, The Narrows, The Deep)
 - [x] Game feel: speed warning, pickup burst, hit impact, placeholder sounds
-- [ ] Level twists: L2 currents (built, tuning open), L3 watchers (built, waiting on playtest)
-- [ ] Finish: title screen, fades, victory summary, Play Again
+- [x] Level twists: L2 currents, L3 watchers (student playtest passed 2026-12-08)
+- [x] Controller support (added 2026-12-08)
+- [ ] Finish: title screen, fades, victory summary, Play Again, HUD cleanup
 
 ## Keep
 What Randall loves as built, never changed without asking. Add the values behind each line.
 - The clean dark look: no tinted zones, no visible streaks *(Randall, 2026-12-07)*
 - Difficulty middle ground *(Randall, 2026-12-07)* · drain 11/s base, 48 per shard
+- L2 middle current *(Randall, 2026-12-08)* · strength 260, its shadow patrols x 1600–1900 outside the current
 
 ## Avoid
 - Visuals that break the clean dark aesthetic (PR 6's current streaks were rejected)
@@ -84,7 +88,9 @@ What Randall loves as built, never changed without asking. Add the values behind
 
 ## Parking lot
 New ideas during a locked phase go here with a date. Reviewed only at the next Brief phase.
--
+- 2026-12-08: Level 2 plays harder than level 3 (about 3.5+ tries vs 3.25, and one tester quit on L2). Currents carry the difficulty. Reorder or rebalance in the next prototype.
+- 2026-12-08: A student asked for more levels "so he can outdo his classmate". It's a signal for competition and replay (times, scores, more levels). Candidate for prototype 2's Question.
+- 2026-12-08: Push the "mysterious" half of the Question further (the playtest found tension, not mystery).
 
 ## Out of scope for now
 Art, real sound design and music, menus, save data, carrying light between levels.
