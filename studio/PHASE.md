@@ -14,7 +14,7 @@
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
 | --- | --- | --- |
-| L2 middle current strength | 1 of 2 | Round 1 built: 260 strength, shadow moved past the current. Waiting on Randall's playtest. |
+| L2 middle current strength | 1 of 2 | Round 1 (260 strength, shadow moved past the current) played 2026-12-07: still not fair. Paused until another player tries it, to rule out a keyboard-skill issue. Round 2 decides keep / cut / park. |
 
 ## Done checklist (whole prototype, checked in Finish)
 - [ ] The Question has a written answer, even if it's "no"
