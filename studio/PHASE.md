@@ -6,8 +6,8 @@
 
 ## This phase's locked list
 - [x] HUD cleanup, option B: no light number (Randall playtested 2026-12-08: pass)
-- [ ] Title screen
-- [x] Fades between levels (built 2026-12-08, waiting on Randall's playtest)
+- [x] Title screen (built 2026-12-08, waiting on Randall's playtest)
+- [x] Fades between levels (merged 2026-12-08)
 - [ ] End screen with a victory summary and Play Again
 - [ ] "What I learned" note
 

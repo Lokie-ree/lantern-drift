@@ -22,18 +22,14 @@ extends Node2D
 @export var title_fade_in: float = 0.8
 ## Seconds the level name stays fully visible.
 @export var title_hold: float = 2.0
-## Seconds for the level name (and level 1's controls hint) to fade out.
+## Seconds for the level name to fade out.
 @export var title_fade_out: float = 1.2
-## Seconds level 1's controls hint stays before fading out.
-@export var hint_hold: float = 6.0
 ## Seconds for a win or lose message to fade in.
 @export var message_fade_in: float = 0.6
 ## Level name text size.
 @export var title_font_size: int = 30
 ## Win and lose message text size.
 @export var message_font_size: int = 26
-## Controls hint text size.
-@export var hint_font_size: int = 18
 ## Color of all HUD text. Pale and cool, so it doesn't compete with your warm light.
 @export var hud_color: Color = Color(0.82, 0.86, 0.95)
 
@@ -149,7 +145,11 @@ func _restart() -> void:
 
 
 func _next_level() -> void:
-	level_index = 0 if _is_last_level() else level_index + 1
+	if _is_last_level():
+		level_index = 0
+		_fade_out_and_reload("res://title.tscn")  # play again starts from the title
+		return
+	level_index += 1
 	_fade_out_and_reload()
 
 
@@ -167,7 +167,8 @@ func _setup_fade() -> void:
 	create_tween().tween_property(_fade, "color:a", 0.0, fade_in_time)
 
 
-func _fade_out_and_reload() -> void:
+## Fades to black, then reloads this level, or switches to another scene if one is given.
+func _fade_out_and_reload(scene_path: String = "") -> void:
 	if _leaving:
 		return  # ignore extra presses while the screen is already fading out
 	_leaving = true
@@ -176,7 +177,10 @@ func _fade_out_and_reload() -> void:
 	tween.tween_property(_fade, "color:a", 1.0, fade_out_time)
 	# await pauses this function until the tween's "finished" signal fires.
 	await tween.finished
-	get_tree().reload_current_scene()
+	if scene_path.is_empty():
+		get_tree().reload_current_scene()
+	else:
+		get_tree().change_scene_to_file(scene_path)
 
 
 func _is_last_level() -> bool:
@@ -205,7 +209,7 @@ func _on_exit_reached() -> void:
 		_state = "won"
 		player.stop()
 		if _is_last_level():
-			_show_message("You escaped the caverns!\n\nEnter / A: play again from level 1")
+			_show_message("You escaped the caverns!\n\nEnter / A: back to the title")
 		else:
 			_show_message("Level cleared.\n\nEnter / A: next level      R / Start: replay this one")
 
@@ -226,16 +230,6 @@ func _setup_hud() -> void:
 	title_tween.tween_property(_title_label, "modulate:a", 1.0, title_fade_in)
 	title_tween.tween_interval(title_hold)
 	title_tween.tween_property(_title_label, "modulate:a", 0.0, title_fade_out)
-
-	if level_index == 0:
-		var hint := Label.new()
-		$HUD.add_child(hint)
-		_style_label(hint, hint_font_size, VERTICAL_ALIGNMENT_BOTTOM)
-		hint.offset_bottom = -40.0
-		hint.text = "WASD / Arrows / Stick: drift      R / Start: restart"
-		var hint_tween: Tween = create_tween()
-		hint_tween.tween_interval(hint_hold)
-		hint_tween.tween_property(hint, "modulate:a", 0.0, title_fade_out)
 
 
 ## Stretches a label over the whole screen and centers its text, so it works at any window size.
