@@ -17,6 +17,26 @@ extends Node2D
 ## Game speed during hit-stop (0.05 = 5% speed).
 @export_range(0.0, 1.0, 0.01) var hitstop_scale: float = 0.05
 
+@export_group("HUD")
+## Seconds for the level name to fade in at the start.
+@export var title_fade_in: float = 0.8
+## Seconds the level name stays fully visible.
+@export var title_hold: float = 2.0
+## Seconds for the level name (and level 1's controls hint) to fade out.
+@export var title_fade_out: float = 1.2
+## Seconds level 1's controls hint stays before fading out.
+@export var hint_hold: float = 6.0
+## Seconds for a win or lose message to fade in.
+@export var message_fade_in: float = 0.6
+## Level name text size.
+@export var title_font_size: int = 30
+## Win and lose message text size.
+@export var message_font_size: int = 26
+## Controls hint text size.
+@export var hint_font_size: int = 18
+## Color of all HUD text. Pale and cool, so it doesn't compete with your warm light.
+@export var hud_color: Color = Color(0.82, 0.86, 0.95)
+
 ## Which level is being played. Static, so it survives reloading the scene.
 static var level_index: int = 0
 
@@ -29,6 +49,7 @@ var level
 var level_count: int = 0
 var _state: String = "playing"
 var _shake_ends_ms: int = 0
+var _title_label: Label
 
 
 func _ready() -> void:
@@ -45,6 +66,7 @@ func _ready() -> void:
 	player.died.connect(_on_player_died)
 	player.hurt.connect(_on_player_hurt)
 	level.get_exit().reached.connect(_on_exit_reached)
+	_setup_hud()
 
 
 func _pick_level() -> void:
@@ -72,7 +94,6 @@ func _process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	_update_shake()
-	_update_hud()
 
 
 ## Camera2D.offset nudges the view without moving the camera node. We pick a random
@@ -130,6 +151,7 @@ func _is_last_level() -> bool:
 func _on_player_died() -> void:
 	if _state == "playing":
 		_state = "lost"
+		_show_message("Your light went out.\n\nR / A: try again")
 
 
 func _on_player_hurt() -> void:
@@ -147,22 +169,50 @@ func _on_exit_reached() -> void:
 	if _state == "playing":
 		_state = "won"
 		player.stop()
+		if _is_last_level():
+			_show_message("You escaped the caverns!\n\nEnter / A: play again from level 1")
+		else:
+			_show_message("Level cleared.\n\nEnter / A: next level      R / Start: replay this one")
 
 
-func _update_hud() -> void:
-	var text: String = "Level %d/%d: %s\nLight: %d" % [
-		level_index + 1, level_count, level.level_name, int(player.light_radius)
-	]
-	match _state:
-		"playing":
-			if player.is_moving_fast():
-				text += "\nTOO FAST - the shadows can sense you"
-		"won":
-			if _is_last_level():
-				text += "\n\nYou escaped the caverns!  Enter / A: play again from level 1"
-			else:
-				text += "\n\nLevel cleared!  Enter / A: next level      R / Start: replay this one"
-		"lost":
-			text += "\n\nYour light went out.  R / A: try again."
-	text += "\n\nWASD / Arrows / Stick: drift      R / Start: restart level"
+## Builds the HUD's three labels. There's no light number: your light circle is the meter.
+func _setup_hud() -> void:
+	# The scene's Label becomes the centered win/lose message.
+	_style_label(hud_label, message_font_size, VERTICAL_ALIGNMENT_CENTER)
+	hud_label.text = ""
+	_title_label = Label.new()
+	$HUD.add_child(_title_label)
+	_style_label(_title_label, title_font_size, VERTICAL_ALIGNMENT_TOP)
+	_title_label.offset_top = 60.0
+	_title_label.text = "%s\nlevel %d of %d" % [level.level_name, level_index + 1, level_count]
+	# A Tween can also chain steps: fade in, wait, fade out. modulate.a is the label's opacity.
+	_title_label.modulate.a = 0.0
+	var title_tween: Tween = create_tween()
+	title_tween.tween_property(_title_label, "modulate:a", 1.0, title_fade_in)
+	title_tween.tween_interval(title_hold)
+	title_tween.tween_property(_title_label, "modulate:a", 0.0, title_fade_out)
+
+	if level_index == 0:
+		var hint := Label.new()
+		$HUD.add_child(hint)
+		_style_label(hint, hint_font_size, VERTICAL_ALIGNMENT_BOTTOM)
+		hint.offset_bottom = -40.0
+		hint.text = "WASD / Arrows / Stick: drift      R / Start: restart"
+		var hint_tween: Tween = create_tween()
+		hint_tween.tween_interval(hint_hold)
+		hint_tween.tween_property(hint, "modulate:a", 0.0, title_fade_out)
+
+
+## Stretches a label over the whole screen and centers its text, so it works at any window size.
+func _style_label(label: Label, font_size: int, valign: VerticalAlignment) -> void:
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = valign
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", hud_color)
+
+
+func _show_message(text: String) -> void:
 	hud_label.text = text
+	hud_label.modulate.a = 0.0
+	create_tween().tween_property(hud_label, "modulate:a", 1.0, message_fade_in)
