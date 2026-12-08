@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/shadow.gd" id="6_shadow"]
 [ext_resource type="Script" path="res://scripts/level.gd" id="7_level"]
 [ext_resource type="Script" path="res://scripts/current.gd" id="8_current"]
+[ext_resource type="Script" path="res://scripts/watcher.gd" id="9_watcher"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -445,6 +446,28 @@ position = Vector2(2350, 300)
 script = ExtResource("6_shadow")
 patrol_offset = Vector2(300, 0)
 chase_speed = 245.0
+
+[node name="Watchers" type="Node2D" parent="Levels/Level3"]
+
+[node name="WatcherFirst" type="Node2D" parent="Levels/Level3/Watchers"]
+position = Vector2(650, 420)
+script = ExtResource("9_watcher")
+sweep_deg = 60.0
+
+[node name="WatcherGuard" type="Node2D" parent="Levels/Level3/Watchers"]
+position = Vector2(1750, 1555)
+script = ExtResource("9_watcher")
+facing_deg = 270.0
+sweep_start = 0.5
+
+[node name="Currents" type="Node2D" parent="Levels/Level3"]
+
+[node name="CurrentClimb" type="Area2D" parent="Levels/Level3/Currents"]
+position = Vector2(1050, 1100)
+script = ExtResource("8_current")
+size = Vector2(620, 560)
+flow = Vector2(0, -1)
+strength = 300.0
 
 [node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(200, 400)

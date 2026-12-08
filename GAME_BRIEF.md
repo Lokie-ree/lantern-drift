@@ -42,6 +42,7 @@ You are a small glowing orb drifting through a dark cavern. Your light is your l
   2. **The Narrows**: three long switchback corridors with pillars for cover. 10 shards, 5 shadows, drain 10.5/s. (The first version had 8 shards, 6 shadows, and 11.5/s, and Randall couldn't beat it in 5 tries. Its route is about 2.6 times longer than level 1's.)
      - **Skill: resist. Quirk: currents.** You can't see them in the dark. You hear a soft rush about 350 px away, and inside your light you see specks drifting with the flow. If you drift in a current, it carries you to about 250 px/s, just over the speed limit, so you have to brake. The first current is in the top corridor, which has no shadows. The middle current flows against the route. The bottom one pushes you toward the exit guard.
   3. **The Deep**: a bigger cavern with four columns and cover ledges. 12 shards, 7 shadows, drain 12/s, and a faster exit guard.
+     - **Skill: timing. Quirk: watchers.** A watcher never moves. Its one cold eye sweeps a beam of real blue light back and forth (a 60–70° arc, 3 s per pass, a 0.6 s rest at each end). Walls block the beam. While you're inside it, it burns about 40 light per second, and its eye flares white. A low drone swells as the beam swings toward you, so you can hear it coming in the dark. The first watcher is near the start with no shadows around it, guarding a shard. The second guards the bottom of the third corridor, where a shadow patrols. One current in the second corridor flows up, with the route, at strength 300 (drift alone stays under the speed limit; thrusting with it does not).
 - Reaching the exit clears the level. Press **Enter** for the next level, or **R** to replay. Clearing level 3 wins the game.
 - Darkness via CanvasModulate, with the orb's PointLight2D as your light radius.
 - HUD: light value, a "too fast" warning, and win/lose messages. Press **R** to restart.
@@ -68,7 +69,7 @@ The feel is mysterious. Level skills: 1 = drift and sneak, 2 = resist (currents)
 - [x] Shadows that chase when you're fast, with line of sight and a leash
 - [x] Three levels that get harder (The Drift, The Narrows, The Deep)
 - [x] Game feel: speed warning, pickup burst, hit impact, placeholder sounds
-- [ ] Level twists: L2 currents (built, tuning open), L3 watchers
+- [ ] Level twists: L2 currents (built, tuning open), L3 watchers (built, waiting on playtest)
 - [ ] Finish: title screen, fades, victory summary, Play Again
 
 ## Keep

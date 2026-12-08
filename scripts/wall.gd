@@ -21,6 +21,16 @@ func _ready() -> void:
 	collision.shape = shape
 	add_child(collision)
 
+	# A LightOccluder2D blocks lights that have shadows turned on (the watchers' beams),
+	# so a gaze can't shine through rock. The orb's own light has shadows off, so it's unchanged.
+	var polygon := OccluderPolygon2D.new()
+	var h: Vector2 = size * 0.5
+	polygon.polygon = PackedVector2Array([Vector2(-h.x, -h.y), Vector2(h.x, -h.y),
+		Vector2(h.x, h.y), Vector2(-h.x, h.y)])
+	var occluder := LightOccluder2D.new()
+	occluder.occluder = polygon
+	add_child(occluder)
+
 
 func _draw() -> void:
 	draw_rect(Rect2(-size * 0.5, size), color)
