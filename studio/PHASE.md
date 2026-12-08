@@ -5,9 +5,9 @@
 **Gate to pass:** the done checklist below
 
 ## This phase's locked list
-- [x] HUD cleanup, option B: no light number (built 2026-12-08, waiting on Randall's playtest)
+- [x] HUD cleanup, option B: no light number (Randall playtested 2026-12-08: pass)
 - [ ] Title screen
-- [ ] Fades between levels
+- [x] Fades between levels (built 2026-12-08, waiting on Randall's playtest)
 - [ ] End screen with a victory summary and Play Again
 - [ ] "What I learned" note
 
