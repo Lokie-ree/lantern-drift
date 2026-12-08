@@ -91,17 +91,36 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
 		return
 	var key := event as InputEventKey
-	if not key or not key.pressed or key.echo:
-		return
-	match key.physical_keycode:
-		KEY_R:
-			if _state == "won" and _is_last_level():
-				level_index = 0
-			get_tree().reload_current_scene()
-		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
-			if _state == "won":
-				level_index = 0 if _is_last_level() else level_index + 1
-				get_tree().reload_current_scene()
+	if key and key.pressed and not key.echo:
+		match key.physical_keycode:
+			KEY_R:
+				_restart()
+			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+				if _state == "won":
+					_next_level()
+	# Controllers send InputEventJoypadButton. JOY_BUTTON_A is the bottom face button
+	# (A on Xbox, Cross on PlayStation); JOY_BUTTON_START is Start / Options / Menu.
+	var button := event as InputEventJoypadButton
+	if button and button.pressed:
+		match button.button_index:
+			JOY_BUTTON_START:
+				_restart()
+			JOY_BUTTON_A:
+				if _state == "won":
+					_next_level()
+				elif _state == "lost":
+					_restart()
+
+
+func _restart() -> void:
+	if _state == "won" and _is_last_level():
+		level_index = 0
+	get_tree().reload_current_scene()
+
+
+func _next_level() -> void:
+	level_index = 0 if _is_last_level() else level_index + 1
+	get_tree().reload_current_scene()
 
 
 func _is_last_level() -> bool:
@@ -140,10 +159,10 @@ func _update_hud() -> void:
 				text += "\nTOO FAST - the shadows can sense you"
 		"won":
 			if _is_last_level():
-				text += "\n\nYou escaped the caverns!  Enter: play again from level 1"
+				text += "\n\nYou escaped the caverns!  Enter / A: play again from level 1"
 			else:
-				text += "\n\nLevel cleared!  Enter: next level      R: replay this one"
+				text += "\n\nLevel cleared!  Enter / A: next level      R / Start: replay this one"
 		"lost":
-			text += "\n\nYour light went out.  Press R to try again."
-	text += "\n\nWASD / Arrows: drift      R: restart level"
+			text += "\n\nYour light went out.  R / A: try again."
+	text += "\n\nWASD / Arrows / Stick: drift      R / Start: restart level"
 	hud_label.text = text
