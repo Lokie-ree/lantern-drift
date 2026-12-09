@@ -10,7 +10,7 @@
 - [x] Fades between levels (merged 2026-12-08)
 - [x] End screen with a victory summary and Play Again (Randall's full playthrough 2026-12-08: pass)
 - [ ] "What I learned" note: draft in `WHAT_I_LEARNED.md`, waiting on Randall's rewrite
-- [ ] Windows export (added 2026-12-09, see DECISIONS): preset ready, needs export templates installed
+- [x] Windows export (added 2026-12-09, see DECISIONS): `export/LanternDrift.exe`, 104 MB, one file; test run opened the title and exited cleanly
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
