@@ -4,6 +4,10 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-09 | Add a Windows .exe export to the v1.0 gate; park a web/itch.io build for prototype 2 | A frozen build anyone can play without the editor; web needs its own testing | Randall |
+| 2026-12-08 | Title screen and end screen pass (full playthrough on a PS5 controller) | "A hell of a build for 3 days" | Randall |
+| 2026-12-08 | End screen stats: time (every attempt) and lights out, per level and total; no timer during play; no saving | Rewards careful play; save data is out of scope | Randall |
+| 2026-12-08 | Title screen: dark, a breathing orb, text lit only by its light, no tagline, no menu | Pillars 1 and 2; menus are out of scope | Randall |
 | 2026-12-08 | HUD cleanup, option B: no light number (your light circle is the meter), level name fades in and out, centered win/lose, controls only at the start of L1. Build paused while Randall reviews the process | Fits pillar 2 and pushes the unproven "mysterious" half of the Question | Randall |
 | 2026-12-08 | Phase 4 gate: **pass**. Start Phase 5 (Finish) with HUD cleanup on its list | 4 of 5 students finished all three levels, and both twists taught themselves | Randall |
 | 2026-12-08 | HUD light shows the light left above the death line, so it reads 0 when a run ends | It read about 23 at death, which looked like a bug | Randall |

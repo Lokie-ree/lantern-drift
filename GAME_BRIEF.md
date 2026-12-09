@@ -74,13 +74,17 @@ The feel is mysterious. Level skills: 1 = drift and sneak, 2 = resist (currents)
 - [x] Game feel: speed warning, pickup burst, hit impact, placeholder sounds
 - [x] Level twists: L2 currents, L3 watchers (student playtest passed 2026-12-08)
 - [x] Controller support (added 2026-12-08)
-- [ ] Finish: title screen, fades, victory summary, Play Again, HUD cleanup
+- [x] Finish: title screen, fades, victory summary, Play Again, HUD cleanup (PRs 15–18, Randall's full playthrough 2026-12-08)
 
 ## Keep
 What Randall loves as built, never changed without asking. Add the values behind each line.
 - The clean dark look: no tinted zones, no visible streaks *(Randall, 2026-12-07)*
-- Difficulty middle ground *(Randall, 2026-12-07)* · drain 11/s base, 48 per shard
+- Difficulty middle ground *(Randall, 2026-12-07)* · 48 light per shard · drain per level: L1 10/s, L2 10.5/s, L3 12/s · light 240 start / 340 max, run ends at 24 · shadow hit -70
+- Movement feel *(Randall, 2026-12-07)* · thrust 600, max speed 340, drag 1.6, "too fast" above 230 · controller stick deadzone 0.2
+- Shadows *(Randall, 2026-12-06)* · patrol 80, chase 210 (exit guards 235–245), detect 300, leash 475, forget 0.7 s, walls block sight
 - L2 middle current *(Randall, 2026-12-08)* · strength 260, its shadow patrols x 1600–1900 outside the current
+- L3 watchers *(student playtest, 2026-12-08)* · burn 40/s, beam 520 px, 28° cone, 60–70° sweep, 3 s per pass, 0.6 s rest
+- Your light is the meter: no light number on screen *(Randall, 2026-12-08)*
 
 ## Avoid
 - Visuals that break the clean dark aesthetic (PR 6's current streaks were rejected)
@@ -90,6 +94,7 @@ What Randall loves as built, never changed without asking. Add the values behind
 New ideas during a locked phase go here with a date. Reviewed only at the next Brief phase.
 - 2026-12-08: Level 2 plays harder than level 3 (about 3.5+ tries vs 3.25, and one tester quit on L2). Currents carry the difficulty. Reorder or rebalance in the next prototype.
 - 2026-12-08: A student asked for more levels "so he can outdo his classmate". It's a signal for competition and replay (times, scores, more levels). Candidate for prototype 2's Question.
+- 2026-12-09: Web build on itch.io so students can play from home (Chromebooks included). The project already uses the Compatibility renderer that web export needs.
 - 2026-12-08: Push the "mysterious" half of the Question further (the playtest found tension, not mystery).
 
 ## Out of scope for now
