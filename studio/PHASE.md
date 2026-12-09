@@ -2,7 +2,7 @@
 
 **Phase:** 5 of 5, Finish
 **Started:** 2026-12-08 · **Sittings used:** 3 of about 3
-**Gate to pass:** the done checklist below
+**Gate to pass:** the done checklist below. **Passed 2026-12-09: prototype complete.**
 
 ## This phase's locked list
 - [x] HUD cleanup, option B: no light number (Randall playtested 2026-12-08: pass)
@@ -27,4 +27,4 @@ L1 eased, L2 currents, L3 watchers, controller support, and a 5-student playtest
 - [x] At least one round of student playtests, with notes (`PLAYTESTS.md`)
 - [x] Keep list written, with the values behind it (GAME_BRIEF Keep)
 - [x] "What I learned" note: Godot concepts used, what to do differently (`WHAT_I_LEARNED.md`)
-- [ ] Merged to main and tagged v1.0
+- [x] Merged to main and tagged v1.0 (2026-12-09, tag `v1.0` on PR 21's merge)
