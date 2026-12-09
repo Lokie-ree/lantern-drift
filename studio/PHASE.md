@@ -1,7 +1,7 @@
 # Lantern Drift: current phase
 
 **Phase:** 5 of 5, Finish
-**Started:** 2026-12-08 · **Sittings used:** 2 of about 3
+**Started:** 2026-12-08 · **Sittings used:** 3 of about 3
 **Gate to pass:** the done checklist below
 
 ## This phase's locked list
@@ -9,7 +9,7 @@
 - [x] Title screen (Randall's full playthrough 2026-12-08: pass)
 - [x] Fades between levels (merged 2026-12-08)
 - [x] End screen with a victory summary and Play Again (Randall's full playthrough 2026-12-08: pass)
-- [ ] "What I learned" note: draft in `WHAT_I_LEARNED.md`, waiting on Randall's rewrite
+- [x] "What I learned" note: `WHAT_I_LEARNED.md`, with Randall's reflections (2026-12-09)
 - [x] Windows export (added 2026-12-09, see DECISIONS): `export/LanternDrift.exe`, 104 MB, one file; test run opened the title and exited cleanly
 
 ## Tune rounds (2 per target, then keep / cut / park)
@@ -26,5 +26,5 @@ L1 eased, L2 currents, L3 watchers, controller support, and a 5-student playtest
 - [x] Godot headless check passes with no errors (2026-12-09, main after PR 18)
 - [x] At least one round of student playtests, with notes (`PLAYTESTS.md`)
 - [x] Keep list written, with the values behind it (GAME_BRIEF Keep)
-- [ ] "What I learned" note: Godot concepts used, what to do differently (draft ready)
+- [x] "What I learned" note: Godot concepts used, what to do differently (`WHAT_I_LEARNED.md`)
 - [ ] Merged to main and tagged v1.0
