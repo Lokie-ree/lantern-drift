@@ -94,7 +94,8 @@ What Randall loves as built, never changed without asking. Add the values behind
 New ideas during a locked phase go here with a date. Reviewed only at the next Brief phase.
 - 2026-12-08: Level 2 plays harder than level 3 (about 3.5+ tries vs 3.25, and one tester quit on L2). Currents carry the difficulty. Reorder or rebalance in the next prototype.
 - 2026-12-08: A student asked for more levels "so he can outdo his classmate". It's a signal for competition and replay (times, scores, more levels). Candidate for prototype 2's Question.
-- 2026-12-09: Web build on itch.io so students can play from home (Chromebooks included). The project already uses the Compatibility renderer that web export needs.
+  - 2026-12-09: Randall's challenge to the class: if three students beat his posted run, he adds a couple more levels. If they do, decide at the next Brief whether that's a v1.1 of Lantern Drift or part of prototype 2.
+- 2026-12-09: Web build on itch.io so students can play from home (Chromebooks included). The project already uses the Compatibility renderer that web export needs. Also fixes school PCs whose Smart App Control blocks the unsigned .exe (seen 2026-12-09).
 - 2026-12-08: Push the "mysterious" half of the Question further (the playtest found tension, not mystery).
 
 ## Out of scope for now

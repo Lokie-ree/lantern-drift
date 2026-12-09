@@ -1,5 +1,17 @@
 # Lantern Drift: playtest notes
 
+## 2026-12-09: the benchmark run (Randall, v1.0 .exe, PS5 controller)
+The run the class is challenged to beat:
+
+| Level | Time | Lights out |
+| --- | --- | --- |
+| The Drift | 0:38 | 0 |
+| The Narrows | 0:57 | 0 |
+| The Deep | 1:26 | 1 |
+| **Total** | **3:01** | **1** |
+
+The deal: if three students beat it, Randall adds a couple more levels (see the parking lot in `GAME_BRIEF.md`). The exe ran on 2 of 3 school Windows devices. The third blocks it with Smart App Control (unsigned app). A web build is the fix, and it's parked.
+
 ## 2026-12-08: student playtest (Phase 4 gate)
 5 students on Randall's PC, keyboard and controller. Told only the controls. Notes from Randall.
 
