@@ -10,6 +10,13 @@ The run the class is challenged to beat:
 | The Deep | 1:26 | 1 |
 | **Total** | **3:01** | **1** |
 
+### Challenge board (runs that beat 3:01)
+| # | Date | Player | Drift | Narrows | Deep | Total | Lights out |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-09 | Student F | 0:28 | 0:36 | 0:39 | **1:44** | 0 |
+
+The first challenger beat the teacher's run by 1:17 with no lights out, and more than halved the time on The Deep (0:39 vs 1:26). *Design note for prototype 2:* the levels have a high skill ceiling, and a learned route can be rushed. That's good news for a competition Question, but it's also a sign that the mystery fades once players know the map (Randall's hunch in `WHAT_I_LEARNED.md`).
+
 The deal: if three students beat it, Randall adds a couple more levels (see the parking lot in `GAME_BRIEF.md`). The exe ran on 2 of 3 school Windows devices. The third blocks it with Smart App Control (unsigned app). A web build is the fix, and it's parked.
 
 ## 2026-12-08: student playtest (Phase 4 gate)
