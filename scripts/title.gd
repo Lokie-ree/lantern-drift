@@ -61,8 +61,11 @@ func _ready() -> void:
 	_breathe(light)
 
 	_add_text("Lantern Drift", title_font_size, Vector2(0, -150))
-	_add_text("Enter / A to begin", prompt_font_size, Vector2(0, 90))
-	_add_text("WASD / Arrows / Stick: drift      R / Start: restart", hint_font_size, Vector2(0, 130))
+	if Touch.is_touch():
+		_add_text("Tap to begin", prompt_font_size, Vector2(0, 90))
+	else:
+		_add_text("Enter / A to begin", prompt_font_size, Vector2(0, 90))
+		_add_text("WASD / Arrows / Stick: drift      R / Start: restart", hint_font_size, Vector2(0, 130))
 
 	var layer := CanvasLayer.new()
 	layer.layer = 10
@@ -70,6 +73,9 @@ func _ready() -> void:
 	_fade = ColorRect.new()
 	_fade.color = Color.BLACK
 	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Controls catch touches and clicks by default (MOUSE_FILTER_STOP), and a caught tap
+	# never reaches _unhandled_input. The fade covers the whole screen, so it must let taps through.
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(_fade)
 	create_tween().tween_property(_fade, "color:a", 0.0, fade_in_time)
 
@@ -106,6 +112,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if button and button.pressed:
 		if button.button_index in [JOY_BUTTON_A, JOY_BUTTON_START]:
 			_start_game()
+	# A finger arrives as InputEventScreenTouch: pressed when it lands, not pressed when it
+	# lifts. We act on the lift, so the same tap the page uses to wake sound starts the game.
+	var touch := event as InputEventScreenTouch
+	if touch and not touch.pressed:
+		_start_game()
 
 
 ## change_scene_to_file() swaps the whole running scene for another one, like
