@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-11 | Post-v1.0 port: a web build on Vercel, then taps on the menus, then a touch thumbstick, as three small PRs (reusing Lantern Echo's web setup and iPhone sound fix) | So family can play from a link, and students on phones; v1.0 itself stays as tagged | Randall |
 | 2026-12-09 | Make the repo public, with a README and an MIT license, before tagging v1.0 | So interested students can read and learn from the code | Randall |
 | 2026-12-09 | Add a Windows .exe export to the v1.0 gate; park a web/itch.io build for prototype 2 | A frozen build anyone can play without the editor; web needs its own testing | Randall |
 | 2026-12-08 | Title screen and end screen pass (full playthrough on a PS5 controller) | "A hell of a build for 3 days" | Randall |
