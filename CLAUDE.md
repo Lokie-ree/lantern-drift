@@ -23,6 +23,9 @@ Tiny 2D Godot prototype. The design source of truth is `GAME_BRIEF.md`. Read it 
 - Scripts use `@tool` so shapes appear in the editor. Wrap all gameplay logic in `if Engine.is_editor_hint(): return`.
 - Collision shapes are created in code from the exported `size`, so visuals and hitboxes never drift apart.
 - Never edit the `.godot/` folder.
+- `web/` is the generated web build that Vercel serves. Never hand-edit it. Our only web code is the `html/head_include` script in the "Web" preset of `export_presets.cfg`. Re-export in the same PR as any change to the game:
+  `"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . --export-release "Web" web/index.html`
+- The `Touch` autoload (`scripts/touch.gd`) handles phone-only behavior. Every prompt that names a key also needs a tap version (`Touch.is_touch()`).
 
 ## Verification (required after every change)
 Run from the project folder (adjust the Godot path if needed):

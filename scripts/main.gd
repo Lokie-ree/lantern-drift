@@ -65,6 +65,7 @@ var _shake_ends_ms: int = 0
 var _title_label: Label
 var _fade: ColorRect
 var _leaving: bool = false
+var _tap_started: bool = false
 var _level_names: PackedStringArray = []
 
 
@@ -158,6 +159,17 @@ func _unhandled_input(event: InputEvent) -> void:
 					_next_level()
 				elif _state == "lost":
 					_restart()
+	# A tap counts only if the finger landed after the message appeared, so a finger that was
+	# already on the glass (steering when you died) doesn't skip the message by lifting.
+	var touch := event as InputEventScreenTouch
+	if touch and _state != "playing":
+		if touch.pressed:
+			_tap_started = true
+		elif _tap_started:
+			if _state == "won":
+				_next_level()
+			else:
+				_restart()
 
 
 func _restart() -> void:
@@ -214,7 +226,7 @@ func _on_player_died() -> void:
 	if _state == "playing":
 		_state = "lost"
 		lights_out[level_index] += 1
-		_show_message("Your light went out.\n\nR / A: try again")
+		_show_message("Your light went out.\n\n" + ("Tap to try again" if Touch.is_touch() else "R / A: try again"))
 
 
 func _on_player_hurt() -> void:
@@ -235,7 +247,10 @@ func _on_exit_reached() -> void:
 		if _is_last_level():
 			_show_end_screen()
 		else:
-			_show_message("Level cleared.\n\nEnter / A: next level      R / Start: replay this one")
+			if Touch.is_touch():
+				_show_message("Level cleared.\n\nTap for the next level")
+			else:
+				_show_message("Level cleared.\n\nEnter / A: next level      R / Start: replay this one")
 
 
 ## Builds the HUD's three labels. There's no light number: your light circle is the meter.
@@ -277,7 +292,7 @@ func _show_end_screen() -> void:
 	lines.append("")
 	lines.append("Total     %s     lights out: %d" % [_format_time(total_time), total_out])
 	lines.append("")
-	lines.append("Enter / A: play again")
+	lines.append("Tap to play again" if Touch.is_touch() else "Enter / A: play again")
 	_show_message("\n".join(lines))
 	# Dim the cavern behind the summary so it's easy to read. The dimmer goes first in the
 	# HUD layer: children draw in order, so the text draws on top of it.
@@ -285,6 +300,7 @@ func _show_end_screen() -> void:
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE  # let "tap to play again" through
 	$HUD.add_child(dim)
 	$HUD.move_child(dim, 0)
 	create_tween().tween_property(dim, "color:a", end_screen_dim, message_fade_in)
