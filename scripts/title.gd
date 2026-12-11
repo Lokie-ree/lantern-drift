@@ -61,8 +61,10 @@ func _ready() -> void:
 	_breathe(light)
 
 	_add_text("Lantern Drift", title_font_size, Vector2(0, -150))
+	Touch.steering = false
 	if Touch.is_touch():
 		_add_text("Tap to begin", prompt_font_size, Vector2(0, 90))
+		_add_text("Drag anywhere to drift", hint_font_size, Vector2(0, 130))
 	else:
 		_add_text("Enter / A to begin", prompt_font_size, Vector2(0, 90))
 		_add_text("WASD / Arrows / Stick: drift      R / Start: restart", hint_font_size, Vector2(0, 130))

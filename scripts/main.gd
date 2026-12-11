@@ -85,6 +85,10 @@ func _ready() -> void:
 	level.get_exit().reached.connect(_on_exit_reached)
 	_setup_hud()
 	_setup_fade()
+	# Touch is an autoload, so it outlives this scene. Connecting here is safe on every
+	# reload: when this scene is freed, Godot drops the connection to it automatically.
+	Touch.steering = true
+	Touch.restart_tapped.connect(_restart)
 
 
 func _pick_level() -> void:
@@ -207,6 +211,7 @@ func _fade_out_and_reload(scene_path: String = "") -> void:
 	if _leaving:
 		return  # ignore extra presses while the screen is already fading out
 	_leaving = true
+	Touch.steering = false
 	# Real seconds, so a restart pressed during hit-stop doesn't crawl at 5% speed.
 	var tween: Tween = create_tween().set_ignore_time_scale(true)
 	tween.tween_property(_fade, "color:a", 1.0, fade_out_time)
@@ -225,6 +230,7 @@ func _is_last_level() -> bool:
 func _on_player_died() -> void:
 	if _state == "playing":
 		_state = "lost"
+		Touch.steering = false
 		lights_out[level_index] += 1
 		_show_message("Your light went out.\n\n" + ("Tap to try again" if Touch.is_touch() else "R / A: try again"))
 
@@ -243,6 +249,7 @@ func _on_player_hurt() -> void:
 func _on_exit_reached() -> void:
 	if _state == "playing":
 		_state = "won"
+		Touch.steering = false
 		player.stop()
 		if _is_last_level():
 			_show_end_screen()
