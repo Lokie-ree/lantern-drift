@@ -96,6 +96,8 @@ New ideas during a locked phase go here with a date. Reviewed only at the next B
 - 2026-12-08: A student asked for more levels "so he can outdo his classmate". It's a signal for competition and replay (times, scores, more levels). Candidate for prototype 2's Question.
   - 2026-12-09: Randall's challenge to the class: if three students beat his posted run, he adds a couple more levels. If they do, decide at the next Brief whether that's a v1.1 of Lantern Drift or part of prototype 2.
 - 2026-12-09: Web build on itch.io so students can play from home (Chromebooks included). The project already uses the Compatibility renderer that web export needs. Also fixes school PCs whose Smart App Control blocks the unsigned .exe (seen 2026-12-09).
+  - 2026-12-11: Done as a Vercel web build with touch controls (PRs 24 to 26).
+- 2026-12-11: The touch thumbstick is much harder to feather than a controller stick (Randall, Android). Part of a cleanup pass across all three beginner prototypes.
 - 2026-12-08: Push the "mysterious" half of the Question further (the playtest found tension, not mystery).
 
 ## Out of scope for now
