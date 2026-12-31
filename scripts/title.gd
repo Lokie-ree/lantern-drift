@@ -14,6 +14,8 @@ const LIGHT_TEXTURE_SIZE: int = 256
 @export var orb_radius: float = 12.0
 ## Text color. The text is lit like the walls, so it only shows inside the light.
 @export var text_color: Color = Color(0.85, 0.88, 0.95)
+## Color of the line that tells iPhone players how to get full screen.
+@export var note_color: Color = Color(0.4, 0.44, 0.52)
 ## Title text size.
 @export var title_font_size: int = 64
 ## "Enter / A to begin" text size.
@@ -65,6 +67,8 @@ func _ready() -> void:
 	if Touch.is_touch():
 		_add_text("Tap to begin", prompt_font_size, Vector2(0, 90))
 		_add_text("Drag anywhere to drift", hint_font_size, Vector2(0, 130))
+		if _in_iphone_browser():
+			_add_note("For full screen: Share, then Add to Home Screen", hint_font_size, Vector2(0, 170))
 	else:
 		_add_text("Enter / A to begin", prompt_font_size, Vector2(0, 90))
 		_add_text("WASD / Arrows / Stick: drift      R / Start: restart", hint_font_size, Vector2(0, 130))
@@ -82,6 +86,12 @@ func _ready() -> void:
 	create_tween().tween_property(_fade, "color:a", 0.0, fade_in_time)
 
 
+## True on an iPhone, unless the game was opened from the home screen. No web page can go full screen in an
+## iPhone's browser, but a copy on the home screen opens without the address bar.
+func _in_iphone_browser() -> bool:
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval("/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone", true))
+
+
 ## A looping tween that grows and shrinks the light, like slow breathing.
 func _breathe(light: PointLight2D) -> void:
 	var low: float = light_radius_low / (LIGHT_TEXTURE_SIZE * 0.5)
@@ -94,7 +104,7 @@ func _breathe(light: PointLight2D) -> void:
 
 
 ## A Label placed in the world (not on a CanvasLayer), so the light and darkness apply to it.
-func _add_text(text: String, font_size: int, offset: Vector2) -> void:
+func _add_text(text: String, font_size: int, offset: Vector2) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -103,6 +113,16 @@ func _add_text(text: String, font_size: int, offset: Vector2) -> void:
 	label.size = Vector2(900, font_size * 1.5)
 	label.position = offset - Vector2(450, font_size * 0.75)
 	add_child(label)
+	return label
+
+
+## A quiet line that doesn't need the light. It's an instruction, so it has to stay readable between breaths.
+func _add_note(text: String, font_size: int, offset: Vector2) -> void:
+	var note: Label = _add_text(text, font_size, offset)
+	var unshaded := CanvasItemMaterial.new()
+	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	note.material = unshaded
+	note.add_theme_color_override("font_color", note_color)
 
 
 func _unhandled_input(event: InputEvent) -> void:
