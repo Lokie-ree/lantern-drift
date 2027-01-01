@@ -2,7 +2,9 @@
 
 A tiny 2D sneaking game made in **Godot 4.7.2** over three days in December 2026. You're a small glowing orb in a pitch-dark cavern, and **your light is your life**.
 
-**[Play it in your browser](https://lantern-drift-six.vercel.app)** on a computer, phone or tablet. There's nothing to install. On a phone, it's best from your home screen, where it opens without the browser's bars: open the browser's menu (on an iPhone, Share), choose Add to Home Screen, and start it from the glowing orb icon.
+**[Play it in your browser](https://lantern-drift-six.vercel.app)** on a computer, phone or tablet. There's nothing to install. On a phone, it's best from your home screen, where it opens without the browser's bars: open the browser's menu, choose Add to Home Screen, and start it from the glowing orb icon.
+
+On an iPhone, open the link in Safari, tap the menu beside the address (three lines, or three dots on older versions), then Share, then Add to Home Screen. You may need to tap View More or scroll to see it. If there's a Share button on the screen already, start there.
 
 **New here?** Pick what brought you:
 - **I want to play.** Use the link above, then see [Controls](#controls) and [The challenge](#the-challenge).
