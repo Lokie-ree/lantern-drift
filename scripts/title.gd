@@ -68,7 +68,7 @@ func _ready() -> void:
 		_add_text("Tap to begin", prompt_font_size, Vector2(0, 90))
 		_add_text("Drag anywhere to drift", hint_font_size, Vector2(0, 130))
 		if _in_iphone_browser():
-			_add_note("For full screen: Share, then Add to Home Screen", hint_font_size, Vector2(0, 170))
+			_add_note("For full screen: menu beside the address, Share, Add to Home Screen", hint_font_size, Vector2(0, 170))
 	else:
 		_add_text("Enter / A to begin", prompt_font_size, Vector2(0, 90))
 		_add_text("WASD / Arrows / Stick: drift      R / Start: restart", hint_font_size, Vector2(0, 130))
