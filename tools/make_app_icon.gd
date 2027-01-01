@@ -12,10 +12,11 @@ extends SceneTree
 const ICON: String = "res://art/app_icon.png"
 ## Android reads these two through web/manifest.webmanifest.
 const FOR_ANDROID: Dictionary[int, String] = {192: "res://web/app-icon-192.png", 512: "res://web/app-icon-512.png"}
-## The picture on the loading screen (Project Settings > Boot Splash). It's the size Android draws the icon as
-## the game opens, so one seems to turn into the other. The background color there is DARK, below.
+## The picture on the loading screen (Project Settings > Boot Splash, where the background color is DARK, below).
+## It shows 192 wide, about the size Android draws the icon as the game opens, but phones pack up to 3 real
+## pixels into each of those, so it's drawn bigger to stay sharp.
 const LOADING: String = "res://art/boot_splash.png"
-const LOADING_SIZE: int = 192
+const LOADING_SIZE: int = 576
 
 const DARK := Color("080a12")
 ## The orb's own color, from scripts/player.gd.
