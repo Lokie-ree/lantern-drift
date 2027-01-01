@@ -95,6 +95,7 @@ body {
 <meta name='apple-mobile-web-app-capable' content='yes'>
 <meta name='mobile-web-app-capable' content='yes'>
 <meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
+<link rel='manifest' href='manifest.webmanifest' crossorigin='use-credentials'>
 <script>
 // Worked out on the phone test page (the feature/web-test branch).
 // iPhones treat page sound as background sound and mute it in silent mode. This asks for the same
@@ -129,11 +130,14 @@ if (window.AudioWorklet) {
 }
 // Browsers only allow sound and full screen as a direct response to a finished tap, so this
 // listens in the page. Sound goes first, because asking for full screen uses up the tap.
+// Opened from the home screen, the game already fills the screen, and asking again would only bring up
+// Android's message about how to leave.
+var fromHomeScreen = navigator.standalone || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
 document.addEventListener('touchend', function () {
 	if (window.gameAudio && window.gameAudio.state !== 'running') {
 		window.gameAudio.resume().catch(function () {});
 	}
-	if (document.fullscreenElement) { return; }
+	if (fromHomeScreen || document.fullscreenElement) { return; }
 	var page = document.documentElement;
 	var ask = page.requestFullscreen || page.webkitRequestFullscreen;
 	if (!ask) { return; }
@@ -162,7 +166,7 @@ document.addEventListener('touchend', function () {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":56668,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":164672,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-31 | Give Drift and Echo what Lantern Leap has: a home screen copy with its own icon that opens full screen, and a README for visitors. The game itself stays as tagged | To finish the trilogy to one standard, and catch anything missed, before the studio kit is updated and the intermediate prototypes start | Randall |
 | 2026-12-11 | Web port done (PRs 24 to 26). Park touch-stick feathering for a cleanup pass across all three beginner prototypes | Harder to feather than a controller, but fixing it now would sidetrack prototype 2 | Randall |
 | 2026-12-11 | Post-v1.0 port: a web build on Vercel, then taps on the menus, then a touch thumbstick, as three small PRs (reusing Lantern Echo's web setup and iPhone sound fix) | So family can play from a link, and students on phones; v1.0 itself stays as tagged | Randall |
 | 2026-12-09 | Make the repo public, with a README and an MIT license, before tagging v1.0 | So interested students can read and learn from the code | Randall |
